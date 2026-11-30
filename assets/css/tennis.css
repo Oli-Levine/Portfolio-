@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Fantasy tennis case study – colours taken from the app
+   ========================================================================== */
+
+.tennis {
+  --navy: #101C48;
+  --navy-deep: #050B24;
+  --navy-rule: #33407A;
+  --court: #1F4FD8;
+  --clay: #D9483B;
+  --line: #F2CF1D;
+  --sky-1: #DDE4FF;
+  --sky-2: #A9B4E0;
+}
+
+/* ---------- Hero court ---------- */
+.court {
+  border-radius: 10px; overflow: hidden; background: var(--clay); line-height: 0;
+}
+.court svg { width: 100%; height: auto; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.cl { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.5, 0, .2, 1) .4s forwards; }
+.c2 { animation-delay: .7s; } .c3 { animation-delay: 1s; }
+
+/* One serve, one return – then the ball rolls out of play. */
+@keyframes serve {
+  0%   { transform: translate(166px, 104px); opacity: 1; }
+  14%  { transform: translate(166px, 84px); animation-timing-function: steps(3); }
+  22%  { transform: translate(168px, 100px); animation-timing-function: steps(9); }
+  48%  { transform: translate(640px, 84px); animation-timing-function: steps(8); }
+  66%  { transform: translate(866px, 62px); animation-timing-function: steps(10); }
+  90%  { transform: translate(430px, 150px); opacity: 1; }
+  100% { transform: translate(380px, 160px); opacity: 0; }
+}
+@keyframes fa { 0% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes fb { 0% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes ra { 0% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes rb { 0% { opacity: 0; } 66%, 100% { opacity: 1; } }
+.pb { animation: serve 3.2s 2.2s steps(6) both; }
+.sa { animation: fa 3.2s 2.2s step-end both; }
+.sb { animation: fb 3.2s 2.2s step-end both; }
+.qa { animation: ra 3.2s 2.2s step-end both; }
+.qb { animation: rb 3.2s 2.2s step-end both; }
+
+/* ---------- Quote exchange ---------- */
+.exchange {
+  max-width: 820px; margin: 0 auto; padding: 120px var(--gutter) 128px;
+  display: flex; flex-direction: column; gap: 40px;
+}
+.exchange figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.exchange figure.reply { align-self: flex-end; text-align: right; }
+.exchange figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted-2); }
+.exchange blockquote {
+  margin: 0; font-family: var(--serif); font-style: italic;
+  font-size: clamp(30px, 4.6vw, 44px); line-height: 1.2; letter-spacing: -.01em;
+}
+.exchange mark { background: none; color: inherit; box-shadow: inset 0 -4px 0 var(--line); }
+
+/* ---------- Demo ---------- */
+.demo-band { background: var(--navy); color: #FFFFFF; border-top: 3px solid var(--line); scroll-margin-top: 0; }
+.demo {
+  max-width: 1040px; margin: 0 auto; padding: 112px var(--gutter);
+  display: flex; gap: 72px; align-items: center; justify-content: center;
+}
+.phone {
+  width: 300px; max-width: 100%; flex-shrink: 0; height: 620px;
+  border-radius: 44px; border: 10px solid var(--navy-deep); background: var(--court);
+  overflow: hidden; position: relative;
+  box-shadow: 0 0 0 1px var(--navy-rule);
+}
+.phone iframe { width: 100%; height: 100%; border: 0; background: transparent; }
+.phone-fallback {
+  position: absolute; inset: 0; z-index: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 24px; text-align: center;
+}
+.phone iframe { position: relative; z-index: 1; }
+.phone-fallback .fallback-title { font-family: var(--serif); font-size: 22px; color: #FFFFFF; }
+.phone-fallback span:not(.fallback-title) { font-family: var(--mono); font-size: 11px; color: var(--sky-1); line-height: 1.6; }
+
+.pill {
+  margin-top: 8px; padding: 12px 18px; min-height: 44px; display: inline-flex; align-items: center;
+  border-radius: 999px; background: var(--line); color: var(--navy);
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+}
+
+.demo-aside { display: flex; flex-direction: column; gap: 36px; max-width: 340px; }
+.demo-aside > p { font-family: var(--serif); font-size: 40px; line-height: 1.15; letter-spacing: -.01em; }
+.demo-meta { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px solid var(--navy-rule); }
+.demo-meta .label { color: var(--sky-2); }
+.demo-meta ul { list-style: none; padding: 0; font-family: var(--mono); font-size: 13px; color: var(--sky-1); line-height: 1.9; }
+.demo-open { font-family: var(--mono); font-size: 12px; color: var(--line); padding: 6px 0; }
+
+/* ---------- Four steps with rolling ball ---------- */
+.steps-section { max-width: 1040px; margin: 0 auto; padding: 128px var(--gutter) 136px; }
+.steps-section > p {
+  margin-bottom: 64px; font-family: var(--serif); font-size: clamp(28px, 3.6vw, 34px); line-height: 1.25; max-width: 520px;
+}
+.track { position: relative; --p: 0; }
+.track-line { position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: var(--ink); }
+.track-ball {
+  position: absolute; top: 0; left: calc(var(--p) * (100% - 20px));
+  width: 20px; height: 20px; transform: rotate(calc(var(--p) * 720deg));
+  will-change: left, transform;
+}
+.track-ball svg { width: 20px; height: 20px; }
+
+.steps { list-style: none; padding: 44px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+.steps li { display: flex; flex-direction: column; gap: 12px; }
+.steps .n { font-family: var(--mono); font-size: 12px; color: var(--muted-2); transition: color .3s; }
+.steps .t { font-family: var(--serif); font-size: 22px; line-height: 1.35; }
+.track[data-step="1"] .steps li:nth-child(-n+1) .n,
+.track[data-step="2"] .steps li:nth-child(-n+2) .n,
+.track[data-step="3"] .steps li:nth-child(-n+3) .n,
+.track[data-step="4"] .steps li:nth-child(-n+4) .n { color: var(--ink); }
+
+/* ---------- Stats ---------- */
+.stats-band { background: var(--clay); color: #FFFFFF; }
+.stats {
+  max-width: 1040px; margin: 0 auto; padding: 120px var(--gutter);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px;
+}
+.stat { display: flex; flex-direction: column; gap: 12px; border-top: 2px solid #FFFFFF; padding-top: 24px; }
+.stat-num {
+  font-family: var(--serif); font-size: clamp(96px, 14vw, 140px); line-height: .95; letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-family: var(--mono); font-size: 13px; }
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pb { display: none; }
+  .sa, .qa { animation: none; }
+  .sb, .qb { animation: none; opacity: 0; }
+  .cl { animation: none; stroke-dashoffset: 0; }
+  .track-ball { transform: none; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .demo { flex-direction: column; gap: 48px; padding: 80px var(--gutter); }
+  .demo-aside { max-width: 300px; width: 100%; }
+  .demo-aside > p { font-size: 34px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 0; padding-left: 44px; }
+  /* Timeline turns vertical: the ball rolls down the line. */
+  .track-line { left: 9px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .track-ball { left: 0; top: calc(var(--p) * (100% - 20px)); }
+}
+@media (max-width: 640px) {
+  .court { border-radius: 8px; }
+  .exchange { padding: 88px var(--gutter) 96px; }
+  .phone { height: 580px; }
+  .steps-section { padding: 96px var(--gutter); }
+  .steps-section > p { margin-bottom: 48px; }
+  .stats { padding: 88px var(--gutter); gap: 40px; }
+}

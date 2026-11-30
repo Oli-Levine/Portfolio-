@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Dissertation case study – "the paper"
+   Personality: journal typesetting, section marks, sidenotes, a figure whose
+   fitted line draws itself. One accent: oxblood ink.
+   ========================================================================== */
+
+.diss {
+  --oxblood: #7E2B26;
+  --oxblood-soft: #E9D8D2;
+  --plate: #EEEAE0;
+}
+
+/* ---------- Title block ---------- */
+.titleblock {
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hairline);
+  padding: 40px 0 36px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;
+}
+.titleblock .paper-title {
+  font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.25;
+  max-width: 720px; letter-spacing: -.01em;
+}
+.titleblock .byline { font-family: var(--mono); font-size: 12px; color: var(--muted-2); letter-spacing: .04em; }
+.titleblock .byline b { font-weight: 500; color: var(--ink); }
+.rule-double { height: 3px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); width: 48px; }
+
+/* ---------- Numbered sections with sidenotes ---------- */
+.paper { max-width: 1040px; margin: 0 auto; padding: 0 var(--gutter); }
+.par {
+  display: grid; grid-template-columns: 120px minmax(0, 620px) minmax(0, 1fr); gap: 40px;
+  padding: 96px 0 0;
+}
+.par .mark { font-family: var(--mono); font-size: 12px; color: var(--oxblood); letter-spacing: .06em; padding-top: 8px; }
+.par .body p { font-family: var(--serif); font-size: 20px; line-height: 1.65; color: var(--ink-soft); }
+.par .body p + p { margin-top: 20px; text-indent: 1.5em; }
+.par .body .lead-in { font-size: clamp(24px, 3vw, 28px); line-height: 1.45; color: var(--ink); }
+.par aside { font-size: 13px; line-height: 1.55; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--hairline); align-self: start; margin-top: 8px; }
+.par aside sup, .par .body sup { font-family: var(--mono); font-size: 11px; color: var(--oxblood); }
+
+/* ---------- Figure ---------- */
+.plate { margin: 112px 0 0; padding: 0; }
+.plate-frame { background: var(--plate); border-radius: 4px; padding: 32px 32px 24px; }
+.plate svg { width: 100%; height: auto; overflow: visible; }
+.plate .axis-label { font-family: var(--mono); font-size: 11px; fill: var(--muted-2); }
+.plate .pt { fill: var(--bar); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .4s var(--ease), fill .4s; }
+.plate .fit { stroke: var(--oxblood); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.5, 0, .2, 1) .9s; }
+.plate .band { fill: var(--oxblood); opacity: 0; transition: opacity .8s ease 1.8s; }
+.plate.is-inview .pt { transform: scale(1); }
+.plate.is-inview .fit { stroke-dashoffset: 0; }
+.plate.is-inview .band { opacity: .08; }
+.plate figcaption { display: flex; gap: 16px; padding-top: 16px; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 720px; }
+.plate figcaption b { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--ink); white-space: nowrap; padding-top: 1px; }
+
+/* ---------- Findings ---------- */
+.findings { list-style: none; padding: 0; counter-reset: f; border-top: 1px solid var(--hairline); }
+.findings li {
+  counter-increment: f; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px;
+  padding: 24px 0; border-bottom: 1px solid var(--hairline);
+  font-family: var(--serif); font-size: 22px; line-height: 1.4;
+}
+.findings li::before { content: counter(f, lower-roman) '.'; font-style: italic; color: var(--oxblood); }
+
+.prose h2 .mark { font-family: var(--mono); font-size: 12px; color: var(--oxblood); letter-spacing: .06em; display: block; margin-bottom: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plate .pt, .plate .fit, .plate .band { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .par { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .par .mark { padding-top: 0; }
+  .par aside { max-width: 480px; }
+}
+@media (max-width: 640px) {
+  .par { padding-top: 72px; }
+  .par .body p { font-size: 19px; }
+  .plate { margin-top: 80px; }
+  .plate-frame { padding: 16px 12px 12px; margin: 0 calc(var(--gutter) * -1); border-radius: 0; }
+  .plate figcaption { flex-direction: column; gap: 4px; }
+  .findings li { grid-template-columns: 40px minmax(0, 1fr); font-size: 20px; }
+}
