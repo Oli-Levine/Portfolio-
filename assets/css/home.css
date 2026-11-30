@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Homepage
+   ========================================================================== */
+
+.intro { padding: 112px 0 72px; }
+.intro h1 {
+  margin-bottom: 28px; font-family: var(--serif); font-weight: 400;
+  font-size: clamp(52px, 10vw, 84px); line-height: 1; letter-spacing: -.025em;
+}
+.intro p {
+  margin-bottom: 36px; font-family: var(--serif); font-size: clamp(21px, 3vw, 26px);
+  line-height: 1.4; color: var(--ink-soft); max-width: 620px;
+}
+
+.rule { height: 1px; background: var(--hairline); }
+
+.projects { padding: 64px 0 40px; scroll-margin-top: 24px; }
+.projects-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+.projects-head h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: -.01em; }
+.projects-head span { font-family: var(--mono); font-size: 12px; color: var(--muted-2); }
+
+.project-list { list-style: none; padding: 0; border-bottom: 1px solid var(--hairline); }
+.project-list li { border-top: 1px solid var(--hairline); }
+
+.row {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) 184px; gap: 24px; align-items: center;
+  padding: 28px 16px; margin: 0 -16px; transition: background-color .3s;
+}
+.row:hover, .row:focus-visible { background-color: var(--paper-hover); }
+.row:focus-visible { outline-offset: -2px; }
+.row-num { font-family: var(--mono); font-size: 12px; color: var(--muted-2); align-self: start; padding-top: 8px; }
+.row-body { display: flex; flex-direction: column; gap: 8px; }
+.row-title { font-family: var(--serif); font-size: 28px; line-height: 1.2; }
+.row-text { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.row-more { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+
+/* ---------- Preview tiles ---------- */
+.sp {
+  display: block; height: 112px; border: 1px solid var(--hairline); border-radius: 6px; overflow: hidden;
+  transition: border-color .3s;
+}
+.row:hover .sp, .row:focus-visible .sp { border-color: var(--ink); }
+.sp svg { width: 100%; height: 100%; }
+.sp-tennis { background: #D9483B; line-height: 0; }
+.sp-paper {
+  background: var(--paper-raised); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  font-family: var(--mono); font-size: 11px; color: var(--muted-2);
+}
+.sp-paper span { letter-spacing: .06em; }
+.sp-paper svg { width: 150px; height: 62px; }
+
+/* Tennis: ball hops across the net */
+.tb { transition: transform 1.1s steps(9); }
+.row:hover .tb, .row:focus-visible .tb { transform: translate(100px, -36px); }
+
+/* BCL: status dots fill in */
+.dot { fill: transparent; transition: fill .25s; }
+.row:hover .dot, .row:focus-visible .dot { fill: var(--ink); }
+.t1 { transition-delay: .05s; } .t2 { transition-delay: .15s; } .t3 { transition-delay: .25s; }
+.t4 { transition-delay: .35s; } .t5 { transition-delay: .45s; } .t6 { transition-delay: .55s; }
+
+/* Dissertation: fitted line draws */
+.line { stroke-dasharray: 240; stroke-dashoffset: 150; transition: stroke-dashoffset 1s var(--ease); }
+.row:hover .line, .row:focus-visible .line { stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tb, .dot, .line, .row { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .intro { padding: 64px 0 56px; }
+  .projects { padding-top: 48px; }
+  .row { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 24px 16px; }
+  .row-title { font-size: 25px; }
+  .sp { display: none; }
+}

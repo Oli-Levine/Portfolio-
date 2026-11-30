@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy tennis – Oli Levine</title>
+<meta name="description" content="I built my university tennis club a fantasy football style web-app.">
+<meta property="og:title" content="Fantasy tennis – Oli Levine">
+<meta property="og:description" content="I built my university tennis club a fantasy football style web-app.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F4F2EC">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/tennis.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="tennis">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="wordmark" href="../../">OLI LEVINE</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../../about/">About</a>
+    <a href="../../#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero: pixel-art court -->
+  <section class="wide cs-hero">
+    <p class="label cs-kicker in">PROJECT 01</p>
+    <h1 class="cs-title in d1">Fantasy tennis</h1>
+    <p class="cs-lede in d2">I built my university tennis club a fantasy football style web-app.</p>
+    <div class="court in d3">
+      <svg viewBox="0 0 1040 240" role="img" aria-label="A pixel-art tennis court seen from above, with two players and a serve" fill="none">
+        <rect x="150" y="30" width="740" height="180" fill="#1F4FD8"/>
+        <g stroke="#FFFFFF" stroke-width="3">
+          <rect class="cl" pathLength="1" x="170" y="42" width="700" height="156"/>
+          <line class="cl c2" pathLength="1" x1="170" y1="62" x2="870" y2="62"/>
+          <line class="cl c2" pathLength="1" x1="170" y1="178" x2="870" y2="178"/>
+          <line class="cl c3" pathLength="1" x1="350" y1="62" x2="350" y2="178"/>
+          <line class="cl c3" pathLength="1" x1="690" y1="62" x2="690" y2="178"/>
+          <line class="cl c3" pathLength="1" x1="350" y1="120" x2="690" y2="120"/>
+        </g>
+        <line class="cl c2" pathLength="1" x1="520" y1="22" x2="520" y2="218" stroke="#F2CF1D" stroke-width="4"/>
+        <g shape-rendering="crispEdges">
+          <!-- Server -->
+          <g transform="translate(146,112)">
+            <g fill="#E8B48A"><rect x="4" y="4" width="8" height="4"/><rect x="4" y="20" width="3" height="6"/><rect x="9" y="20" width="3" height="6"/></g>
+            <rect x="4" y="0" width="8" height="4" fill="#3A2A1E"/>
+            <rect x="2" y="8" width="12" height="8" fill="#FFFFFF"/>
+            <rect x="4" y="16" width="8" height="4" fill="#101C48"/>
+            <g fill="#101C48"><rect x="4" y="26" width="3" height="2"/><rect x="9" y="26" width="3" height="2"/></g>
+            <g class="sa"><rect x="14" y="4" width="2" height="6" fill="#101C48"/><rect x="12" y="-6" width="6" height="10" fill="#FFFFFF" stroke="#101C48" stroke-width="1"/></g>
+            <g class="sb"><rect x="14" y="12" width="6" height="2" fill="#101C48"/><rect x="20" y="9" width="10" height="7" fill="#FFFFFF" stroke="#101C48" stroke-width="1"/></g>
+          </g>
+          <!-- Returner -->
+          <g transform="translate(898,52) scale(-1,1)">
+            <g fill="#E8B48A"><rect x="4" y="4" width="8" height="4"/><rect x="4" y="20" width="3" height="6"/><rect x="9" y="20" width="3" height="6"/></g>
+            <rect x="4" y="0" width="8" height="4" fill="#3A2A1E"/>
+            <rect x="2" y="8" width="12" height="8" fill="#FFFFFF"/>
+            <rect x="4" y="16" width="8" height="4" fill="#101C48"/>
+            <g fill="#101C48"><rect x="4" y="26" width="3" height="2"/><rect x="9" y="26" width="3" height="2"/></g>
+            <g class="qa"><rect x="14" y="12" width="2" height="5" fill="#101C48"/><rect x="13" y="17" width="6" height="9" fill="#FFFFFF" stroke="#101C48" stroke-width="1"/></g>
+            <g class="qb"><rect x="14" y="12" width="6" height="2" fill="#101C48"/><rect x="20" y="9" width="10" height="7" fill="#FFFFFF" stroke="#101C48" stroke-width="1"/></g>
+          </g>
+          <!-- Ball -->
+          <rect class="pb" x="0" y="0" width="6" height="6" fill="#F2CF1D" stroke="#101C48" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Where it started -->
+  <section class="exchange rev">
+    <figure>
+      <figcaption>My housemate, vice-president of the tennis society</figcaption>
+      <blockquote>“Wouldn't it be cool if we had a fantasy league for the club?”</blockquote>
+    </figure>
+    <figure class="reply">
+      <figcaption>Me</figcaption>
+      <blockquote><mark>“Let me see what I can do.”</mark></blockquote>
+    </figure>
+  </section>
+
+  <!-- Live demo -->
+  <section id="demo" class="demo-band" aria-label="Live demo">
+    <div class="demo">
+      <div class="phone rev">
+        <div class="phone-fallback">
+          <span class="fallback-title">Live demo</span>
+          <span>uob-tennis-fantasy.vercel.app/demo</span>
+          <a class="pill" href="https://uob-tennis-fantasy.vercel.app/demo" target="_blank" rel="noopener">Open demo ↗</a>
+        </div>
+        <iframe src="https://uob-tennis-fantasy.vercel.app/demo" title="UOB Tennis Fantasy – live demo with dummy data" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="demo-aside rev">
+        <p>Have a play.</p>
+        <div class="demo-meta">
+          <span class="label">LIVE DEMO · DUMMY DATA</span>
+          <ul><li>Home</li><li>Team</li><li>League</li><li>Rules</li></ul>
+        </div>
+        <a href="https://uob-tennis-fantasy.vercel.app/demo" class="demo-open lk" target="_blank" rel="noopener"><span class="ul">Try it on the phone, or open it full screen</span> <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four steps -->
+  <section class="steps-section">
+    <p class="rev">From a conversation to a shipped product, in four steps.</p>
+    <div class="track" data-progress="4">
+      <div class="track-line" aria-hidden="true"></div>
+      <div class="track-ball" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9.25" fill="#F2CF1D" stroke="#1A1916" stroke-width="1.5"/>
+          <path d="M3.2 4.6c3 2.6 3 8.2 0 10.8M16.8 4.6c-3 2.6-3 8.2 0 10.8" stroke="#1A1916" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <ol class="steps">
+        <li class="rev"><span class="n">01</span><span class="t">I co-ordinated with the tennis committee to align with their vision</span></li>
+        <li class="rev"><span class="n">02</span><span class="t">Used Claude Code to build the website, set up with Vercel, Supabase and OAuth</span></li>
+        <li class="rev"><span class="n">03</span><span class="t">Troubleshot and decided on the UX design</span></li>
+        <li class="rev"><span class="n">04</span><span class="t">Shipped the product to the tennis club</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="stats-band" aria-label="Results">
+    <div class="stats">
+      <div class="stat rev">
+        <span class="stat-num"><span data-count="60">60</span>+</span>
+        <span class="stat-label">active weekly users</span>
+      </div>
+      <div class="stat rev">
+        <span class="stat-num"><span data-count="40">40</span></span>
+        <span class="stat-label">BUCS players in the game</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- What I learnt (Oli to write) -->
+  <section class="prose rev">
+    <h2>What I learnt</h2>
+    <p>[YOUR WRITE-UP. A FEW SHORT PARAGRAPHS ON WHAT SURPRISED YOU, WHAT WAS HARD, AND WHAT YOU'D DO DIFFERENTLY.]</p>
+    <p>[SECOND PARAGRAPH]</p>
+  </section>
+
+  <nav class="next-nav rev" aria-label="More projects">
+    <a href="../../#projects" class="back lk"><span class="arr back" aria-hidden="true">←</span><span class="ul">All projects</span></a>
+    <a href="../bcl-job-tracker/" class="next lk">
+      <span class="label">Next project</span>
+      <span class="next-title"><span class="ul">BCL job tracker</span> <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+</main>
+
+<footer id="contact" class="site-footer rev">
+  <p>[CLOSING LINE – WHAT YOU'RE LOOKING FOR]</p>
+  <div class="contact-links">
+    <a href="mailto:olilevine123@gmail.com" class="lk"><span class="ul">Email</span></a>
+    <a href="https://www.linkedin.com/in/oli-levine" class="lk" rel="me"><span class="ul">LinkedIn</span></a>
+    <a href="https://github.com/Oli-Levine" class="lk" rel="me"><span class="ul">GitHub</span></a>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
