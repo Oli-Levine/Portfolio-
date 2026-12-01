@@ -33,7 +33,7 @@ Search for `[` to find every placeholder:
 
 - the closing line in the footer (it's repeated in each page's footer)
 - the About page and where "More about me" should go
-- BCL: the three impact numbers and "What I learnt"
+- BCL: "What I learnt"
 - the dissertation question, title, abstract, AI research, findings and the Fig. 1 caption
   (Fig. 1 is illustrative, so swap it for a real chart)
 - "What I learnt" on each case study

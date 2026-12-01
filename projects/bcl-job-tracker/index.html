@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BCL job tracker &amp; insights – Oli Levine</title>
-<meta name="description" content="I built a spreadsheet that tracks in-house legal vacancies, and now it automates job market insight reports.">
+<meta name="description" content="I built a spreadsheet that tracks in-house legal vacancies; now it automates job market insight reports.">
 <meta property="og:title" content="BCL job tracker &amp; insights – Oli Levine">
-<meta property="og:description" content="I built a spreadsheet that tracks in-house legal vacancies, and now it automates job market insight reports.">
+<meta property="og:description" content="I built a spreadsheet that tracks in-house legal vacancies; now it automates job market insight reports.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F4F2EC">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
     <div>
       <p class="label cs-kicker in">PROJECT 02</p>
       <h1 class="cs-title in d1">BCL job tracker <em>&amp;&nbsp;insights</em></h1>
-      <p class="cs-lede in d2">I built a spreadsheet that tracks in-house legal vacancies, and now it automates job market insight reports.</p>
+      <p class="cs-lede in d2">I built a spreadsheet that tracks in-house legal vacancies; now it automates job market insight reports.</p>
       <div class="client in d3">
         <img src="../../assets/img/bcl/bcl-logo.png" alt="BCL Legal Recruitment" width="339" height="198">
         <span>For BCL Legal,<br>an in-house legal recruitment company</span>
@@ -50,7 +50,6 @@
         <a class="fan-page f3" href="../../assets/img/bcl/report-02.jpg" data-viewer="report" data-index="1" data-caption="02 · Headlines" aria-label="Open report page 2: Headlines"><img src="../../assets/img/bcl/report-02-sm.jpg" alt="" width="720" height="1019"></a>
         <a class="fan-page f0" href="../../assets/img/bcl/report-01.jpg" data-viewer="report" data-index="0" data-caption="01 · Cover" aria-label="Open report page 1: Cover"><img src="../../assets/img/bcl/report-01-sm.jpg" alt="" width="720" height="1019"></a>
       </div>
-      <p class="fan-note">Q4 2026 trial edition · click a page to read it</p>
     </div>
   </section>
 
@@ -67,12 +66,11 @@
   </section>
 
   <!-- 3. How it works: one job alert, followed through four stages.
-       Companies are dummy data, modelled on a real alert; links open the real (redacted) screenshots. -->
+       Companies are dummy data, modelled on a real alert. -->
   <section class="journey-wrap" aria-labelledby="journey-title">
     <div class="journey-head rev">
       <span class="label">HOW IT WORKS</span>
       <h2 id="journey-title">One job alert, followed through all four stages.</h2>
-      <p>Companies below are dummy data, modelled on a real alert. The real screenshots are linked along the way.</p>
     </div>
 
     <div class="journey" data-journey>
@@ -81,7 +79,6 @@
         <span class="step-n">01</span>
         <h3>Collect</h3>
         <p>A daily trigger finds the latest LinkedIn and Indeed job alert emails, then pulls out the key text and job links.</p>
-        <a class="see lk" href="../../assets/img/bcl/real-alert.jpg" data-viewer="evidence" data-caption="A real LinkedIn job alert, as it arrives"><span class="ul">See a real alert</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="panel" data-panel="0" aria-label="Stage 1: a job alert email">
         <div class="panel-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>INBOX · JOB ALERTS</span><span class="src"><span class="on">LinkedIn</span><span>Indeed</span></span></div>
@@ -107,8 +104,7 @@
       <div class="step" data-step="1">
         <span class="step-n">02</span>
         <h3>Classify</h3>
-        <p>Claude, via the API, decides whether to keep, filter or review each job, and assigns a region using BCL’s geographic rules. Apps Script then applies any manual overrides.</p>
-        <p>Law firms, charities and recruitment agencies are filtered out at source.</p>
+        <p>Claude, via the API, decides as a real consultant would whether BCL should keep the lead or filter it out.</p>
       </div>
       <div class="panel" data-panel="1" aria-label="Stage 2: each job classified">
         <div class="panel-bar"><span><b>CLASSIFY</b> · CLAUDE API</span><span>6 JOBS</span></div>
@@ -131,7 +127,7 @@
         <span class="step-n">03</span>
         <h3>Organise</h3>
         <p>Apps Script removes duplicates, sends each job to the right tab and assigns every new lead to a consultant.</p>
-        <a class="see lk" href="../../assets/img/bcl/real-sheet.jpg" data-viewer="evidence" data-caption="The real New Leads tab (staff IDs blurred)"><span class="ul">See the real sheet</span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="see lk" href="../../assets/img/bcl/real-sheet.jpg" data-viewer="evidence" data-caption="The real New Leads tab (staff IDs blurred)"><span class="ul on">See the real sheet</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="panel" data-panel="2" aria-label="Stage 3: the leads spreadsheet">
         <div class="panel-bar"><span><b>BCL LEADS TRACKER</b></span><span>SHEETS</span></div>
@@ -185,12 +181,12 @@
     </div>
   </section>
 
-  <!-- 4. The extra mile, and the report it became -->
+  <!-- 4. Insights: the report it became -->
   <section class="mile" data-inview>
-    <span class="label rev">THE EXTRA MILE</span>
+    <span class="label rev">INSIGHTS</span>
     <h2 class="rev">I realised I had captured <em>the entire job market</em> BCL cares about.</h2>
     <div class="mile-rule" aria-hidden="true"></div>
-    <p class="mile-facts rev"><span>590 vacancies</span><span>511 employers</span><span>10 weeks</span><span>Q4 2026 trial edition</span></p>
+    <p class="mile-sub rev">I automated an End of Quarter report.</p>
   </section>
 
   <section class="report" aria-labelledby="report-title">
@@ -272,17 +268,6 @@
           </li>
       </ol>
       <p class="reader-note">Click a page to read it full size.</p>
-    </div>
-  </section>
-
-  <!-- 5. Impact. Numbers about the work itself, still to fill in.
-       When a figure is known, write it as <span data-count="25">25</span> to count up on scroll. -->
-  <section class="impact" aria-label="Impact">
-    <span class="label rev">IMPACT</span>
-    <div class="impact-grid">
-      <div class="impact-cell rev"><span class="impact-num">[NUMBER]</span><span class="impact-label">[WHAT IT MEASURES]</span></div>
-      <div class="impact-cell rev"><span class="impact-num">[NUMBER]</span><span class="impact-label">[WHAT IT MEASURES]</span></div>
-      <div class="impact-cell rev"><span class="impact-num">[NUMBER]</span><span class="impact-label">[WHAT IT MEASURES]</span></div>
     </div>
   </section>
 
