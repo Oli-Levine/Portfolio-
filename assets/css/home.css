@@ -55,7 +55,7 @@
 
 /* BCL: status dots fill in */
 .dot { fill: transparent; transition: fill .25s; }
-.row:hover .dot, .row:focus-visible .dot { fill: var(--ink); }
+.row:hover .dot, .row:focus-visible .dot { fill: #A32942; }
 .t1 { transition-delay: .05s; } .t2 { transition-delay: .15s; } .t3 { transition-delay: .25s; }
 .t4 { transition-delay: .35s; } .t5 { transition-delay: .45s; } .t6 { transition-delay: .55s; }
 

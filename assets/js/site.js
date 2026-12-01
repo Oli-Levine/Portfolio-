@@ -105,4 +105,41 @@
       if (steps) el.setAttribute('data-step', steps);
     });
   }
+  /* ---------- Carousel ----------
+     [data-carousel] wraps an .slides scroller (CSS scroll-snap does the work),
+     [data-prev]/[data-next] buttons and an <output> counter. */
+  document.querySelectorAll('[data-carousel]').forEach(function (root) {
+    var track = root.querySelector('.slides');
+    var slides = track ? track.children : [];
+    var prev = root.querySelector('[data-prev]');
+    var next = root.querySelector('[data-next]');
+    var out = root.querySelector('output');
+    if (!track || !slides.length) return;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var step = function () {
+      if (slides.length < 2) return track.clientWidth;
+      return slides[1].offsetLeft - slides[0].offsetLeft;
+    };
+    var index = function () { return Math.round(track.scrollLeft / step()); };
+    var sync = function () {
+      var maxed = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+      var i = maxed ? slides.length - 1 : Math.min(slides.length - 1, index());
+      if (out) out.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = maxed;
+    };
+    var go = function (dir) {
+      track.scrollTo({ left: (index() + dir) * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    var raf = 0;
+    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
 })();

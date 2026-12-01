@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BCL job tracker – Oli Levine</title>
-<meta name="description" content="[ONE-LINE SUMMARY]">
-<meta property="og:title" content="BCL job tracker – Oli Levine">
+<title>BCL job tracker &amp; insights – Oli Levine</title>
+<meta name="description" content="I built BCL Legal a spreadsheet that tracks every new in-house legal lead in the UK, then turned its data into quarterly industry reports.">
+<meta property="og:title" content="BCL job tracker &amp; insights – Oli Levine">
+<meta property="og:description" content="I built BCL Legal a spreadsheet that tracks every new in-house legal lead in the UK, then turned its data into quarterly industry reports.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F4F2EC">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -28,68 +29,252 @@
   </nav>
 </header>
 
-<!--
-  Copy for this page is still to be written. Every [BRACKETED] line is a placeholder.
-  The sheet in the hero is decorative: grey bars stand in for rows, so no real data is shown.
--->
-
 <main id="main">
 
-  <!-- Hero: the sheet ticks itself off -->
+  <!-- Hero: job alerts flow in, get classified, and land in the sheet -->
   <section class="wide cs-hero">
     <p class="label cs-kicker in">PROJECT 02</p>
-    <h1 class="cs-title in d1">BCL job tracker</h1>
-    <p class="cs-lede in d2">[ONE-LINE SUMMARY]</p>
-    <div class="sheet in d3" data-inview aria-hidden="true">
-      <div class="sheet-tabs">
-        <span class="sheet-tab active">NEW LEADS</span>
-        <span class="sheet-tab"><i></i></span>
-        <span class="sheet-tab extra"><i style="width:30px"></i></span>
+    <h1 class="cs-title in d1">BCL job tracker <em>&amp; insights</em></h1>
+    <p class="cs-lede in d2">First, I built BCL a spreadsheet that tracks every new in-house legal lead, UK-wide.</p>
+    <p class="cs-lede in d2">Now, I’m generating quarterly industry reports from that data.</p>
+    <div class="client in d3">
+      <img src="../../assets/img/bcl/bcl-logo.png" alt="BCL Legal Recruitment" width="339" height="198">
+      <span>Client<br>BCL Legal, an in-house legal recruitment company</span>
+    </div>
+    <div class="flow in d3" role="img" aria-label="Job alert emails flow into a classifier; most become rows in the leads spreadsheet and some are filtered out">
+      <svg viewBox="0 0 460 268" aria-hidden="true">
+          <path class="wr wr1" pathLength="1" d="M201 36 C 262 36, 262 134, 318 134" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5"/>
+          <path class="wr wr2" pathLength="1" d="M201 96 C 262 96, 262 134, 318 134" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5"/>
+          <path class="wr wr3" pathLength="1" d="M201 156 C 262 156, 262 134, 318 134" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5"/>
+          <path class="wr wr4" pathLength="1" d="M201 216 C 262 216, 262 134, 318 134" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5"/>
+          <path class="wr wr5 out" pathLength="1" d="M390 134 H460" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path class="wr wr6" pathLength="1" d="M354 158 V206" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="1"/>
+          <g class="al al1">
+            <rect x="0.5" y="14.5" width="200" height="44" rx="6" fill="#FFFFFF"/>
+            <rect x="14.5" y="28.5" width="22" height="16" rx="2" fill="none" stroke="#A32942" stroke-width="1.5"/>
+            <path d="M15 29.5 l10.5 8 l10.5 -8" fill="none" stroke="#A32942" stroke-width="1.5" stroke-linejoin="round"/>
+            <text class="mono-t" x="48" y="33" fill="#6B675E">JOB ALERT</text>
+            <rect x="48" y="40" width="118" height="5" rx="2.5" fill="#D9D5CC"/>
+          </g>
+          <g class="al al2">
+            <rect x="0.5" y="74.5" width="200" height="44" rx="6" fill="#FFFFFF"/>
+            <rect x="14.5" y="88.5" width="22" height="16" rx="2" fill="none" stroke="#A32942" stroke-width="1.5"/>
+            <path d="M15 89.5 l10.5 8 l10.5 -8" fill="none" stroke="#A32942" stroke-width="1.5" stroke-linejoin="round"/>
+            <text class="mono-t" x="48" y="93" fill="#6B675E">JOB ALERT</text>
+            <rect x="48" y="100" width="96" height="5" rx="2.5" fill="#D9D5CC"/>
+          </g>
+          <g class="al al3">
+            <rect x="0.5" y="134.5" width="200" height="44" rx="6" fill="#FFFFFF"/>
+            <rect x="14.5" y="148.5" width="22" height="16" rx="2" fill="none" stroke="#A32942" stroke-width="1.5"/>
+            <path d="M15 149.5 l10.5 8 l10.5 -8" fill="none" stroke="#A32942" stroke-width="1.5" stroke-linejoin="round"/>
+            <text class="mono-t" x="48" y="153" fill="#6B675E">JOB ALERT</text>
+            <rect x="48" y="160" width="124" height="5" rx="2.5" fill="#D9D5CC"/>
+          </g>
+          <g class="al al4">
+            <rect x="0.5" y="194.5" width="200" height="44" rx="6" fill="#FFFFFF"/>
+            <rect x="14.5" y="208.5" width="22" height="16" rx="2" fill="none" stroke="#A32942" stroke-width="1.5"/>
+            <path d="M15 209.5 l10.5 8 l10.5 -8" fill="none" stroke="#A32942" stroke-width="1.5" stroke-linejoin="round"/>
+            <text class="mono-t" x="48" y="213" fill="#6B675E">JOB ALERT</text>
+            <rect x="48" y="220" width="88" height="5" rx="2.5" fill="#D9D5CC"/>
+          </g>
+          <g class="node">
+            <rect x="318" y="110" width="72" height="48" rx="8" fill="#2B0D16"/>
+            <text class="mono-t" x="354" y="137.5" fill="#FFFFFF" text-anchor="middle">CLASSIFY</text>
+          </g>
+          <g class="binned">
+            <rect x="348" y="212" width="12" height="12" fill="#9C9B97"/>
+            <text class="mono-t" x="368" y="221.5" fill="#F7E4E8">FILTERED</text>
+          </g>
+        </svg>
+      <svg viewBox="0 0 520 268" aria-hidden="true">
+          <rect x="0" y="10" width="520" height="248" rx="6" fill="#FFFFFF"/>
+          <path d="M0 16 a6 6 0 0 1 6 -6 H514 a6 6 0 0 1 6 6 V44 H0 Z" fill="#F3F1EC"/>
+          <path d="M0 16 a6 6 0 0 1 6 -6 H112 V44 H0 Z" fill="#FFFFFF"/>
+          <rect x="0" y="42" width="112" height="2" fill="#A32942"/>
+          <text class="mono-t" x="16" y="31" fill="#1A1916">NEW LEADS</text>
+          <line x1="112" y1="10" x2="112" y2="44" stroke="#E7E3DA"/>
+          <rect x="130" y="25" width="44" height="5" rx="2.5" fill="#C9C4B8"/><line x1="192" y1="10" x2="192" y2="44" stroke="#E7E3DA"/>
+          <rect x="210" y="25" width="32" height="5" rx="2.5" fill="#C9C4B8"/><line x1="260" y1="10" x2="260" y2="44" stroke="#E7E3DA"/>
+          <g class="rw rw1">
+            <text class="mono-t" x="16" y="69.5" fill="#9C9B97">1</text>
+            <rect x="44" y="62" width="150" height="6" rx="3" fill="#C9C4B8"/>
+            <rect x="236" y="62" width="96" height="6" rx="3" fill="#D9D5CC"/>
+            <rect x="380" y="62" width="64" height="6" rx="3" fill="#D9D5CC"/>
+            <rect class="tk tk1" x="476.6" y="58.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
+            <line x1="0" y1="83" x2="520" y2="83" stroke="#ECE8E0"/>
+          </g>
+          <g class="rw rw2">
+            <text class="mono-t" x="16" y="102.5" fill="#9C9B97">2</text>
+            <rect x="44" y="95" width="124" height="6" rx="3" fill="#C9C4B8"/>
+            <rect x="236" y="95" width="112" height="6" rx="3" fill="#D9D5CC"/>
+            <rect x="380" y="95" width="52" height="6" rx="3" fill="#D9D5CC"/>
+            <rect class="tk tk2" x="476.6" y="91.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
+            <line x1="0" y1="116" x2="520" y2="116" stroke="#ECE8E0"/>
+          </g>
+          <g class="rw rw3">
+            <text class="mono-t" x="16" y="135.5" fill="#9C9B97">3</text>
+            <rect x="44" y="128" width="166" height="6" rx="3" fill="#C9C4B8"/>
+            <rect x="236" y="128" width="80" height="6" rx="3" fill="#D9D5CC"/>
+            <rect x="380" y="128" width="70" height="6" rx="3" fill="#D9D5CC"/>
+            <rect class="tk tk3" x="476.6" y="124.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
+            <line x1="0" y1="149" x2="520" y2="149" stroke="#ECE8E0"/>
+          </g>
+          <g class="rw rw4">
+            <text class="mono-t" x="16" y="168.5" fill="#9C9B97">4</text>
+            <rect x="44" y="161" width="110" height="6" rx="3" fill="#C9C4B8"/>
+            <rect x="236" y="161" width="120" height="6" rx="3" fill="#D9D5CC"/>
+            <rect x="380" y="161" width="58" height="6" rx="3" fill="#D9D5CC"/>
+            <rect class="tk tk4" x="476.6" y="157.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
+            <line x1="0" y1="182" x2="520" y2="182" stroke="#ECE8E0"/>
+          </g>
+          <g class="rw rw5">
+            <text class="mono-t" x="16" y="201.5" fill="#9C9B97">5</text>
+            <rect x="44" y="194" width="140" height="6" rx="3" fill="#C9C4B8"/>
+            <rect x="236" y="194" width="90" height="6" rx="3" fill="#D9D5CC"/>
+            <rect x="380" y="194" width="66" height="6" rx="3" fill="#D9D5CC"/>
+            <rect class="tk tk5" x="476.6" y="190.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
+            <line x1="0" y1="215" x2="520" y2="215" stroke="#ECE8E0"/>
+          </g>
+          <g class="rw rw6">
+            <text class="mono-t" x="16" y="234.5" fill="#9C9B97">6</text>
+            <rect x="44" y="227" width="132" height="6" rx="3" fill="#C9C4B8"/>
+            <rect x="236" y="227" width="104" height="6" rx="3" fill="#D9D5CC"/>
+            <rect x="380" y="227" width="48" height="6" rx="3" fill="#D9D5CC"/>
+            <rect class="tk tk6" x="476.6" y="223.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
+            <line x1="0" y1="248" x2="520" y2="248" stroke="#ECE8E0"/>
+          </g>
+        </svg>
+    </div>
+  </section>
+
+  <!-- The problem, two-pronged -->
+  <section class="problem">
+    <div class="problem-grid">
+      <div class="prong rev">
+        <span class="n">01</span>
+        <h2>New leads slipped through the cracks.</h2>
+        <p>With no central system, leads were scattered across individual consultants. In recruitment, a lost lead can mean a lost placement.</p>
       </div>
-      <div class="sheet-grid">
+      <div class="prong rev">
+        <span class="n">02</span>
+        <h2>Logging them was admin.</h2>
+        <p>Consultants spent time every day manually entering new leads into BCL’s CRM.</p>
+      </div>
+    </div>
+    <p class="problem-turn rev"><mark>So I built a system that fixes both.</mark></p>
+  </section>
+
+  <!-- How it works: a lead travels through the four stages as you scroll -->
+  <section class="pipe-band" aria-label="How it works">
+    <div class="pipe">
+      <p class="pipe-intro rev">From job alert to CRM-ready lead, every day, in four stages.</p>
+      <div class="board" data-progress="4">
+        <ol class="cols">
+          <li><div class="col-head"><h3>Collect</h3><b>01</b></div><span class="slot" aria-hidden="true"></span><p class="col-text">A daily trigger finds the latest LinkedIn and Indeed job alert emails, then pulls out the key text and job links.</p></li>
+          <li><div class="col-head"><h3>Classify</h3><b>02</b></div><span class="slot" aria-hidden="true"></span><p class="col-text">Claude, via the API, decides whether to keep, filter or review each job, and assigns a region using BCL’s geographic rules. Apps Script then applies any manual overrides.</p></li>
+          <li><div class="col-head"><h3>Organise</h3><b>03</b></div><span class="slot" aria-hidden="true"></span><p class="col-text">Apps Script removes duplicates, sends each job to the right tab and assigns every new lead to a consultant.</p></li>
+          <li><div class="col-head"><h3>Deliver</h3><b>04</b></div><span class="slot" aria-hidden="true"></span><p class="col-text">The system adds job descriptions where available, then emails the updated spreadsheet, ready for CRM import.</p></li>
+        </ol>
+        <div class="lead" aria-hidden="true">
+          <i></i>
+          <span class="lead-foot"><i></i><span class="chip s1">ALERT</span><span class="chip s2">KEEP</span><span class="chip s3">ASSIGNED</span><span class="chip s4">EMAILED</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The tracker itself.
+       To embed the live sheet once it's built: in Google Sheets, File → Share → Publish to web → Embed,
+       then replace the whole <div class="sheet"> below with
+       <iframe src="PUBLISHED_URL?widget=true&amp;headers=false" title="BCL leads tracker" loading="lazy"></iframe>
+       and delete the [BRACKETED] caption. -->
+  <section class="tracker">
+    <p class="tracker-intro rev">Every new in-house lead in the UK, in one multi-tab spreadsheet.</p>
+    <div class="embed-frame rev">
+      <div class="sheet" data-inview aria-hidden="true">
+        <div class="sheet-tabs">
+          <span class="sheet-tab active">NEW LEADS</span>
+          <span class="sheet-tab"><i></i></span>
+          <span class="sheet-tab extra"><i style="width:30px"></i></span>
+          <span class="sheet-tab extra"><i style="width:38px"></i></span>
+        </div>
+        <div class="sheet-grid">
           <span class="hd"></span><span class="hd">A</span><span class="hd">B</span><span class="hd">C</span><span class="hd">D</span><span class="hd">E</span>
           <span class="rn">1</span><span><i class="cell-bar" style="width:78%"></i></span><span><i class="cell-bar" style="width:60%"></i></span><span><i class="cell-bar" style="width:70%"></i></span><span class="ck"><span class="tick k1"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick k1"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span>
           <span class="rn">2</span><span><i class="cell-bar" style="width:62%"></i></span><span><i class="cell-bar" style="width:74%"></i></span><span><i class="cell-bar" style="width:55%"></i></span><span class="ck"><span class="tick k2"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick k2"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span>
-          <span class="rn">3</span><span class="sel"><i class="cell-bar" style="width:84%"></i></span><span><i class="cell-bar" style="width:46%"></i></span><span><i class="cell-bar" style="width:80%"></i></span><span class="ck"><span class="tick k3"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick" style="opacity:.35"></span></span>
+          <span class="rn">3</span><span class="sel"><i class="cell-bar" style="width:84%"></i></span><span><i class="cell-bar" style="width:46%"></i></span><span><i class="cell-bar" style="width:80%"></i></span><span class="ck"><span class="tick k3"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick off"></span></span>
           <span class="rn">4</span><span><i class="cell-bar" style="width:55%"></i></span><span><i class="cell-bar" style="width:68%"></i></span><span><i class="cell-bar" style="width:62%"></i></span><span class="ck"><span class="tick k4"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick k4"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span>
-          <span class="rn">5</span><span><i class="cell-bar" style="width:70%"></i></span><span><i class="cell-bar" style="width:52%"></i></span><span><i class="cell-bar" style="width:74%"></i></span><span class="ck"><span class="tick k5"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick" style="opacity:.35"></span></span>
-          <span class="rn">6</span><span><i class="cell-bar" style="width:66%"></i></span><span><i class="cell-bar" style="width:80%"></i></span><span><i class="cell-bar" style="width:50%"></i></span><span class="ck"><span class="tick k6"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick" style="opacity:.35"></span></span>
-          <span class="rn last">7</span><span class="last"><i class="cell-bar" style="width:48%"></i></span><span class="last"><i class="cell-bar" style="width:58%"></i></span><span class="last"><i class="cell-bar" style="width:66%"></i></span><span class="ck last"><span class="tick k7"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck last"><span class="tick" style="opacity:.35"></span></span>
+          <span class="rn">5</span><span><i class="cell-bar" style="width:70%"></i></span><span><i class="cell-bar" style="width:52%"></i></span><span><i class="cell-bar" style="width:74%"></i></span><span class="ck"><span class="tick k5"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick k5"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span>
+          <span class="rn">6</span><span><i class="cell-bar" style="width:66%"></i></span><span><i class="cell-bar" style="width:80%"></i></span><span><i class="cell-bar" style="width:50%"></i></span><span class="ck"><span class="tick k6"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick off"></span></span>
+          <span class="rn last">7</span><span class="last"><i class="cell-bar" style="width:48%"></i></span><span class="last"><i class="cell-bar" style="width:58%"></i></span><span class="last"><i class="cell-bar" style="width:66%"></i></span><span class="ck last"><span class="tick k7"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck last"><span class="tick off"></span></span>
+        </div>
       </div>
     </div>
+    <p class="embed-caption"><span>THE TRACKER · MULTI-TAB</span><span>[LIVE SPREADSHEET – EMBEDDED AFTER BUILD]</span></p>
   </section>
 
-  <!-- Context -->
-  <section class="context rev">
-    <span class="label" style="letter-spacing:0">[WHO IT WAS FOR]</span>
-    <p class="big">[THE PROBLEM: WHAT BCL NEEDED, IN ONE OR TWO SENTENCES]</p>
-  </section>
+  <!-- The extra mile: from the sheet to a quarterly report -->
+  <section class="insight-band" aria-labelledby="insight-title">
+    <div class="insight">
+      <div class="insight-head">
+        <div class="rev">
+          <span class="label">THE EXTRA MILE</span>
+          <h2 id="insight-title">From job alerts to market intelligence.</h2>
+        </div>
+        <div class="rev">
+          <p>I turned the spreadsheet data into actionable insight.</p>
+          <p>At the end of each quarter, a report is generated automatically, showing the latest trends in the exact markets BCL recruits in.</p>
+        </div>
+      </div>
 
-  <!-- How it works: a lead moves through the pipeline as you scroll -->
-  <section class="pipe-band" aria-label="How it works">
-    <div class="pipe">
-      <p class="rev">[ONE LINE ON HOW THE TRACKER WORKS]</p>
-      <div class="board" data-progress="4">
-        <ol class="cols">
-          <li><span class="col-head"><span>[STAGE 1]</span><b>01</b></span><span class="slot" aria-hidden="true"></span><span class="col-text">[WHAT HAPPENS AT THIS STAGE]</span></li>
-          <li><span class="col-head"><span>[STAGE 2]</span><b>02</b></span><span class="slot" aria-hidden="true"></span><span class="col-text">[WHAT HAPPENS AT THIS STAGE]</span></li>
-          <li><span class="col-head"><span>[STAGE 3]</span><b>03</b></span><span class="slot" aria-hidden="true"></span><span class="col-text">[WHAT HAPPENS AT THIS STAGE]</span></li>
-          <li><span class="col-head"><span>[STAGE 4]</span><b>04</b></span><span class="slot" aria-hidden="true"></span><span class="col-text">[WHAT HAPPENS AT THIS STAGE]</span></li>
+      <div class="report-stats">
+        <div class="stat rev">
+          <span class="stat-num"><span data-count="590">590</span></span>
+          <span class="stat-label">in-house legal vacancies tracked in ten weeks</span>
+        </div>
+        <div class="stat rev">
+          <span class="stat-num"><span data-count="511">511</span></span>
+          <span class="stat-label">companies hiring</span>
+        </div>
+        <p class="stat-note">From the trial edition, 18 September – 27 November 2026.</p>
+      </div>
+
+      <!-- Report carousel. Add a page: copy an <li class="slide">, point it at the image
+           in assets/img/bcl/ and give it a caption. Pages are 1169 × 1608. -->
+      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Pages from the quarterly report">
+        <div class="carousel-bar">
+          <span class="label">THE REPORT</span>
+          <div class="carousel-ctrl">
+            <button type="button" data-prev aria-label="Previous page">←</button>
+            <output aria-live="polite">01 / 04</output>
+            <button type="button" data-next aria-label="Next page">→</button>
+          </div>
+        </div>
+        <ol class="slides" tabindex="0" aria-label="Report pages, scroll sideways">
+          <li class="slide" aria-roledescription="slide">
+            <figure style="margin:0">
+              <a class="page" href="../../assets/img/bcl/report-headlines.jpg" target="_blank" rel="noopener">
+                <img src="../../assets/img/bcl/report-headlines.jpg" alt="Report page one, Headlines: 590 in-house legal vacancies in ten weeks, up 7%, with more than half in London. Key findings cover London's share, tech as the biggest hirer, mid-level counsel, regulation and PQE." width="1169" height="1608" loading="lazy">
+              </a>
+              <figcaption>01 · Headlines</figcaption>
+            </figure>
+          </li>
+          <li class="slide" aria-roledescription="slide">
+            <figure style="margin:0"><div class="page ph">[REPORT PAGE]</div><figcaption>02 · [PAGE TITLE]</figcaption></figure>
+          </li>
+          <li class="slide" aria-roledescription="slide">
+            <figure style="margin:0"><div class="page ph">[REPORT PAGE]</div><figcaption>03 · [PAGE TITLE]</figcaption></figure>
+          </li>
+          <li class="slide" aria-roledescription="slide">
+            <figure style="margin:0"><div class="page ph">[REPORT PAGE]</div><figcaption>04 · [PAGE TITLE]</figcaption></figure>
+          </li>
         </ol>
-        <div class="lead" aria-hidden="true"><i></i><i></i></div>
       </div>
     </div>
   </section>
 
-  <!-- Numbers. When a figure is known, swap the placeholder for
-       <span class="figure-num"><span data-count="25">25</span></span>
-       and it will count up on scroll. -->
-  <section class="figures" aria-label="Results">
-    <div class="figures-grid">
-      <div class="figure-cell rev"><span class="ref">B2</span><span class="figure-num ph">[NUMBER]</span><span class="figure-label">[WHAT IT MEASURES]</span></div>
-      <div class="figure-cell rev"><span class="ref">C2</span><span class="figure-num ph">[NUMBER]</span><span class="figure-label">[WHAT IT MEASURES]</span></div>
-      <div class="figure-cell rev"><span class="ref">D2</span><span class="figure-num ph">[NUMBER]</span><span class="figure-label">[WHAT IT MEASURES]</span></div>
-    </div>
+  <section class="closing rev">
+    <p>It started as a way to stop losing leads. <em>Now it shows BCL where the market is heading.</em></p>
   </section>
 
   <section class="prose rev">
