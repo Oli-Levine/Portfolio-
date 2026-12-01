@@ -33,14 +33,14 @@ Search for `[` to find every placeholder:
 
 - the closing line in the footer (it's repeated in each page's footer)
 - the About page and where "More about me" should go
-- BCL: the live spreadsheet embed (steps are in a comment in the page), report pages 2–4 for the carousel, "What I learnt"
+- BCL: the three impact numbers and "What I learnt"
 - the dissertation question, title, abstract, AI research, findings and the Fig. 1 caption
   (Fig. 1 is illustrative, so swap it for a real chart)
 - "What I learnt" on each case study
 
 Any number written as `<span data-count="25">25</span>` counts up on scroll.
 
-Report pages for the BCL carousel go in `assets/img/bcl/` (1169 × 1608). Copy a `<li class="slide">` to add one.
+BCL report pages are `assets/img/bcl/report-NN.jpg` (1600px, opened in the viewer) and `report-NN-sm.jpg` (720px thumbnails), rendered from the PDF. For a new edition, re-render both and update the captions.
 
 ## Motion
 

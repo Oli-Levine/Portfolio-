@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BCL job tracker &amp; insights – Oli Levine</title>
-<meta name="description" content="I built BCL Legal a spreadsheet that tracks every new in-house legal lead in the UK, then turned its data into quarterly industry reports.">
+<meta name="description" content="I built a spreadsheet that tracks in-house legal vacancies, and now it automates job market insight reports.">
 <meta property="og:title" content="BCL job tracker &amp; insights – Oli Levine">
-<meta property="og:description" content="I built BCL Legal a spreadsheet that tracks every new in-house legal lead in the UK, then turned its data into quarterly industry reports.">
+<meta property="og:description" content="I built a spreadsheet that tracks in-house legal vacancies, and now it automates job market insight reports.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#F4F2EC">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/base.css">
 <link rel="stylesheet" href="../../assets/css/bcl.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -31,256 +31,264 @@
 
 <main id="main">
 
-  <!-- Hero: job alerts flow in, get classified, and land in the sheet -->
-  <section class="wide cs-hero">
-    <p class="label cs-kicker in">PROJECT 02</p>
-    <h1 class="cs-title in d1">BCL job tracker <em>&amp; insights</em></h1>
-    <p class="cs-lede in d2">First, I built BCL a spreadsheet that tracks every new in-house legal lead, UK-wide.</p>
-    <p class="cs-lede in d2">Now, I’m generating quarterly industry reports from that data.</p>
-    <div class="client in d3">
-      <img src="../../assets/img/bcl/bcl-logo.png" alt="BCL Legal Recruitment" width="339" height="198">
-      <span>Client<br>BCL Legal, an in-house legal recruitment company</span>
+  <!-- 1. Hero: the report is the hero -->
+  <section class="hero-grid">
+    <div>
+      <p class="label cs-kicker in">PROJECT 02</p>
+      <h1 class="cs-title in d1">BCL job tracker <em>&amp;&nbsp;insights</em></h1>
+      <p class="cs-lede in d2">I built a spreadsheet that tracks in-house legal vacancies, and now it automates job market insight reports.</p>
+      <div class="client in d3">
+        <img src="../../assets/img/bcl/bcl-logo.png" alt="BCL Legal Recruitment" width="339" height="198">
+        <span>For BCL Legal,<br>an in-house legal recruitment company</span>
+      </div>
     </div>
-    <div class="flow in d3" role="img" aria-label="Job alert emails flow into a classifier; most become rows in the leads spreadsheet and some are filtered out">
-      <svg viewBox="0 0 460 268" aria-hidden="true">
-          <path class="wr wr1" pathLength="1" d="M201 36 C 262 36, 262 134, 318 134" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5"/>
-          <path class="wr wr2" pathLength="1" d="M201 96 C 262 96, 262 134, 318 134" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5"/>
-          <path class="wr wr3" pathLength="1" d="M201 156 C 262 156, 262 134, 318 134" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5"/>
-          <path class="wr wr4" pathLength="1" d="M201 216 C 262 216, 262 134, 318 134" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5"/>
-          <path class="wr wr5 out" pathLength="1" d="M390 134 H460" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-          <path class="wr wr6" pathLength="1" d="M354 158 V206" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="1"/>
-          <g class="al al1">
-            <rect x="0.5" y="14.5" width="200" height="44" rx="6" fill="#FFFFFF"/>
-            <rect x="14.5" y="28.5" width="22" height="16" rx="2" fill="none" stroke="#A32942" stroke-width="1.5"/>
-            <path d="M15 29.5 l10.5 8 l10.5 -8" fill="none" stroke="#A32942" stroke-width="1.5" stroke-linejoin="round"/>
-            <text class="mono-t" x="48" y="33" fill="#6B675E">JOB ALERT</text>
-            <rect x="48" y="40" width="118" height="5" rx="2.5" fill="#D9D5CC"/>
-          </g>
-          <g class="al al2">
-            <rect x="0.5" y="74.5" width="200" height="44" rx="6" fill="#FFFFFF"/>
-            <rect x="14.5" y="88.5" width="22" height="16" rx="2" fill="none" stroke="#A32942" stroke-width="1.5"/>
-            <path d="M15 89.5 l10.5 8 l10.5 -8" fill="none" stroke="#A32942" stroke-width="1.5" stroke-linejoin="round"/>
-            <text class="mono-t" x="48" y="93" fill="#6B675E">JOB ALERT</text>
-            <rect x="48" y="100" width="96" height="5" rx="2.5" fill="#D9D5CC"/>
-          </g>
-          <g class="al al3">
-            <rect x="0.5" y="134.5" width="200" height="44" rx="6" fill="#FFFFFF"/>
-            <rect x="14.5" y="148.5" width="22" height="16" rx="2" fill="none" stroke="#A32942" stroke-width="1.5"/>
-            <path d="M15 149.5 l10.5 8 l10.5 -8" fill="none" stroke="#A32942" stroke-width="1.5" stroke-linejoin="round"/>
-            <text class="mono-t" x="48" y="153" fill="#6B675E">JOB ALERT</text>
-            <rect x="48" y="160" width="124" height="5" rx="2.5" fill="#D9D5CC"/>
-          </g>
-          <g class="al al4">
-            <rect x="0.5" y="194.5" width="200" height="44" rx="6" fill="#FFFFFF"/>
-            <rect x="14.5" y="208.5" width="22" height="16" rx="2" fill="none" stroke="#A32942" stroke-width="1.5"/>
-            <path d="M15 209.5 l10.5 8 l10.5 -8" fill="none" stroke="#A32942" stroke-width="1.5" stroke-linejoin="round"/>
-            <text class="mono-t" x="48" y="213" fill="#6B675E">JOB ALERT</text>
-            <rect x="48" y="220" width="88" height="5" rx="2.5" fill="#D9D5CC"/>
-          </g>
-          <g class="node">
-            <rect x="318" y="110" width="72" height="48" rx="8" fill="#2B0D16"/>
-            <text class="mono-t" x="354" y="137.5" fill="#FFFFFF" text-anchor="middle">CLASSIFY</text>
-          </g>
-          <g class="binned">
-            <rect x="348" y="212" width="12" height="12" fill="#9C9B97"/>
-            <text class="mono-t" x="368" y="221.5" fill="#F7E4E8">FILTERED</text>
-          </g>
-        </svg>
-      <svg viewBox="0 0 520 268" aria-hidden="true">
-          <rect x="0" y="10" width="520" height="248" rx="6" fill="#FFFFFF"/>
-          <path d="M0 16 a6 6 0 0 1 6 -6 H514 a6 6 0 0 1 6 6 V44 H0 Z" fill="#F3F1EC"/>
-          <path d="M0 16 a6 6 0 0 1 6 -6 H112 V44 H0 Z" fill="#FFFFFF"/>
-          <rect x="0" y="42" width="112" height="2" fill="#A32942"/>
-          <text class="mono-t" x="16" y="31" fill="#1A1916">NEW LEADS</text>
-          <line x1="112" y1="10" x2="112" y2="44" stroke="#E7E3DA"/>
-          <rect x="130" y="25" width="44" height="5" rx="2.5" fill="#C9C4B8"/><line x1="192" y1="10" x2="192" y2="44" stroke="#E7E3DA"/>
-          <rect x="210" y="25" width="32" height="5" rx="2.5" fill="#C9C4B8"/><line x1="260" y1="10" x2="260" y2="44" stroke="#E7E3DA"/>
-          <g class="rw rw1">
-            <text class="mono-t" x="16" y="69.5" fill="#9C9B97">1</text>
-            <rect x="44" y="62" width="150" height="6" rx="3" fill="#C9C4B8"/>
-            <rect x="236" y="62" width="96" height="6" rx="3" fill="#D9D5CC"/>
-            <rect x="380" y="62" width="64" height="6" rx="3" fill="#D9D5CC"/>
-            <rect class="tk tk1" x="476.6" y="58.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
-            <line x1="0" y1="83" x2="520" y2="83" stroke="#ECE8E0"/>
-          </g>
-          <g class="rw rw2">
-            <text class="mono-t" x="16" y="102.5" fill="#9C9B97">2</text>
-            <rect x="44" y="95" width="124" height="6" rx="3" fill="#C9C4B8"/>
-            <rect x="236" y="95" width="112" height="6" rx="3" fill="#D9D5CC"/>
-            <rect x="380" y="95" width="52" height="6" rx="3" fill="#D9D5CC"/>
-            <rect class="tk tk2" x="476.6" y="91.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
-            <line x1="0" y1="116" x2="520" y2="116" stroke="#ECE8E0"/>
-          </g>
-          <g class="rw rw3">
-            <text class="mono-t" x="16" y="135.5" fill="#9C9B97">3</text>
-            <rect x="44" y="128" width="166" height="6" rx="3" fill="#C9C4B8"/>
-            <rect x="236" y="128" width="80" height="6" rx="3" fill="#D9D5CC"/>
-            <rect x="380" y="128" width="70" height="6" rx="3" fill="#D9D5CC"/>
-            <rect class="tk tk3" x="476.6" y="124.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
-            <line x1="0" y1="149" x2="520" y2="149" stroke="#ECE8E0"/>
-          </g>
-          <g class="rw rw4">
-            <text class="mono-t" x="16" y="168.5" fill="#9C9B97">4</text>
-            <rect x="44" y="161" width="110" height="6" rx="3" fill="#C9C4B8"/>
-            <rect x="236" y="161" width="120" height="6" rx="3" fill="#D9D5CC"/>
-            <rect x="380" y="161" width="58" height="6" rx="3" fill="#D9D5CC"/>
-            <rect class="tk tk4" x="476.6" y="157.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
-            <line x1="0" y1="182" x2="520" y2="182" stroke="#ECE8E0"/>
-          </g>
-          <g class="rw rw5">
-            <text class="mono-t" x="16" y="201.5" fill="#9C9B97">5</text>
-            <rect x="44" y="194" width="140" height="6" rx="3" fill="#C9C4B8"/>
-            <rect x="236" y="194" width="90" height="6" rx="3" fill="#D9D5CC"/>
-            <rect x="380" y="194" width="66" height="6" rx="3" fill="#D9D5CC"/>
-            <rect class="tk tk5" x="476.6" y="190.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
-            <line x1="0" y1="215" x2="520" y2="215" stroke="#ECE8E0"/>
-          </g>
-          <g class="rw rw6">
-            <text class="mono-t" x="16" y="234.5" fill="#9C9B97">6</text>
-            <rect x="44" y="227" width="132" height="6" rx="3" fill="#C9C4B8"/>
-            <rect x="236" y="227" width="104" height="6" rx="3" fill="#D9D5CC"/>
-            <rect x="380" y="227" width="48" height="6" rx="3" fill="#D9D5CC"/>
-            <rect class="tk tk6" x="476.6" y="223.6" width="13" height="13" rx="3" stroke="#1A1916" stroke-width="1.2"/>
-            <line x1="0" y1="248" x2="520" y2="248" stroke="#ECE8E0"/>
-          </g>
-        </svg>
+    <div class="in d2">
+      <div class="fan">
+        <a class="fan-page f1" href="../../assets/img/bcl/report-05.jpg" data-viewer="report" data-index="4" data-caption="05 · Who’s hiring" aria-label="Open report page 5: Who’s hiring"><img src="../../assets/img/bcl/report-05-sm.jpg" alt="" width="720" height="1019"></a>
+        <a class="fan-page f2" href="../../assets/img/bcl/report-04.jpg" data-viewer="report" data-index="3" data-caption="04 · Where the roles are" aria-label="Open report page 4: Where the roles are"><img src="../../assets/img/bcl/report-04-sm.jpg" alt="" width="720" height="1019"></a>
+        <a class="fan-page f4" href="../../assets/img/bcl/report-03.jpg" data-viewer="report" data-index="2" data-caption="03 · Demand over time" aria-label="Open report page 3: Demand over time"><img src="../../assets/img/bcl/report-03-sm.jpg" alt="" width="720" height="1019"></a>
+        <a class="fan-page f3" href="../../assets/img/bcl/report-02.jpg" data-viewer="report" data-index="1" data-caption="02 · Headlines" aria-label="Open report page 2: Headlines"><img src="../../assets/img/bcl/report-02-sm.jpg" alt="" width="720" height="1019"></a>
+        <a class="fan-page f0" href="../../assets/img/bcl/report-01.jpg" data-viewer="report" data-index="0" data-caption="01 · Cover" aria-label="Open report page 1: Cover"><img src="../../assets/img/bcl/report-01-sm.jpg" alt="" width="720" height="1019"></a>
+      </div>
+      <p class="fan-note">Q4 2026 trial edition · click a page to read it</p>
     </div>
   </section>
 
-  <!-- The problem, two-pronged -->
-  <section class="problem">
-    <div class="problem-grid">
-      <div class="prong rev">
-        <span class="n">01</span>
-        <h2>New leads slipped through the cracks.</h2>
-        <p>With no central system, leads were scattered across individual consultants. In recruitment, a lost lead can mean a lost placement.</p>
-      </div>
-      <div class="prong rev">
-        <span class="n">02</span>
-        <h2>Logging them was admin.</h2>
-        <p>Consultants spent time every day manually entering new leads into BCL’s CRM.</p>
-      </div>
-    </div>
-    <p class="problem-turn rev"><mark>So I built a system that fixes both.</mark></p>
-  </section>
-
-  <!-- How it works: a lead travels through the four stages as you scroll -->
-  <section class="pipe-band" aria-label="How it works">
-    <div class="pipe">
-      <p class="pipe-intro rev">From job alert to CRM-ready lead, every day, in four stages.</p>
-      <div class="board" data-progress="4">
-        <ol class="cols">
-          <li><div class="col-head"><h3>Collect</h3><b>01</b></div><span class="slot" aria-hidden="true"></span><p class="col-text">A daily trigger finds the latest LinkedIn and Indeed job alert emails, then pulls out the key text and job links.</p></li>
-          <li><div class="col-head"><h3>Classify</h3><b>02</b></div><span class="slot" aria-hidden="true"></span><p class="col-text">Claude, via the API, decides whether to keep, filter or review each job, and assigns a region using BCL’s geographic rules. Apps Script then applies any manual overrides.</p></li>
-          <li><div class="col-head"><h3>Organise</h3><b>03</b></div><span class="slot" aria-hidden="true"></span><p class="col-text">Apps Script removes duplicates, sends each job to the right tab and assigns every new lead to a consultant.</p></li>
-          <li><div class="col-head"><h3>Deliver</h3><b>04</b></div><span class="slot" aria-hidden="true"></span><p class="col-text">The system adds job descriptions where available, then emails the updated spreadsheet, ready for CRM import.</p></li>
-        </ol>
-        <div class="lead" aria-hidden="true">
-          <i></i>
-          <span class="lead-foot"><i></i><span class="chip s1">ALERT</span><span class="chip s2">KEEP</span><span class="chip s3">ASSIGNED</span><span class="chip s4">EMAILED</span></span>
-        </div>
+  <!-- 2. The problem -->
+  <section class="problem rev">
+    <span class="label">THE PROBLEM</span>
+    <div>
+      <p class="problem-text"><strong>New leads slipped through the cracks.</strong> With no central system, leads were scattered across individual consultants. In recruitment, a lost lead can mean a lost placement.</p>
+      <div class="vision">
+        <span class="label">THE ORIGINAL VISION</span>
+        <p>A spreadsheet that holds every relevant job lead and imports into the CRM.</p>
       </div>
     </div>
   </section>
 
-  <!-- The tracker itself.
-       To embed the live sheet once it's built: in Google Sheets, File → Share → Publish to web → Embed,
-       then replace the whole <div class="sheet"> below with
-       <iframe src="PUBLISHED_URL?widget=true&amp;headers=false" title="BCL leads tracker" loading="lazy"></iframe>
-       and delete the [BRACKETED] caption. -->
-  <section class="tracker">
-    <p class="tracker-intro rev">Every new in-house lead in the UK, in one multi-tab spreadsheet.</p>
-    <div class="embed-frame rev">
-      <div class="sheet" data-inview aria-hidden="true">
-        <div class="sheet-tabs">
-          <span class="sheet-tab active">NEW LEADS</span>
-          <span class="sheet-tab"><i></i></span>
-          <span class="sheet-tab extra"><i style="width:30px"></i></span>
-          <span class="sheet-tab extra"><i style="width:38px"></i></span>
-        </div>
-        <div class="sheet-grid">
-          <span class="hd"></span><span class="hd">A</span><span class="hd">B</span><span class="hd">C</span><span class="hd">D</span><span class="hd">E</span>
-          <span class="rn">1</span><span><i class="cell-bar" style="width:78%"></i></span><span><i class="cell-bar" style="width:60%"></i></span><span><i class="cell-bar" style="width:70%"></i></span><span class="ck"><span class="tick k1"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick k1"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span>
-          <span class="rn">2</span><span><i class="cell-bar" style="width:62%"></i></span><span><i class="cell-bar" style="width:74%"></i></span><span><i class="cell-bar" style="width:55%"></i></span><span class="ck"><span class="tick k2"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick k2"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span>
-          <span class="rn">3</span><span class="sel"><i class="cell-bar" style="width:84%"></i></span><span><i class="cell-bar" style="width:46%"></i></span><span><i class="cell-bar" style="width:80%"></i></span><span class="ck"><span class="tick k3"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick off"></span></span>
-          <span class="rn">4</span><span><i class="cell-bar" style="width:55%"></i></span><span><i class="cell-bar" style="width:68%"></i></span><span><i class="cell-bar" style="width:62%"></i></span><span class="ck"><span class="tick k4"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick k4"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span>
-          <span class="rn">5</span><span><i class="cell-bar" style="width:70%"></i></span><span><i class="cell-bar" style="width:52%"></i></span><span><i class="cell-bar" style="width:74%"></i></span><span class="ck"><span class="tick k5"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick k5"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span>
-          <span class="rn">6</span><span><i class="cell-bar" style="width:66%"></i></span><span><i class="cell-bar" style="width:80%"></i></span><span><i class="cell-bar" style="width:50%"></i></span><span class="ck"><span class="tick k6"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck"><span class="tick off"></span></span>
-          <span class="rn last">7</span><span class="last"><i class="cell-bar" style="width:48%"></i></span><span class="last"><i class="cell-bar" style="width:58%"></i></span><span class="last"><i class="cell-bar" style="width:66%"></i></span><span class="ck last"><span class="tick k7"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></span><span class="ck last"><span class="tick off"></span></span>
-        </div>
-      </div>
+  <!-- 3. How it works: one job alert, followed through four stages.
+       Companies are dummy data, modelled on a real alert; links open the real (redacted) screenshots. -->
+  <section class="journey-wrap" aria-labelledby="journey-title">
+    <div class="journey-head rev">
+      <span class="label">HOW IT WORKS</span>
+      <h2 id="journey-title">One job alert, followed through all four stages.</h2>
+      <p>Companies below are dummy data, modelled on a real alert. The real screenshots are linked along the way.</p>
     </div>
-    <p class="embed-caption"><span>THE TRACKER · MULTI-TAB</span><span>[LIVE SPREADSHEET – EMBEDDED AFTER BUILD]</span></p>
-  </section>
 
-  <!-- The extra mile: from the sheet to a quarterly report -->
-  <section class="insight-band" aria-labelledby="insight-title">
-    <div class="insight">
-      <div class="insight-head">
-        <div class="rev">
-          <span class="label">THE EXTRA MILE</span>
-          <h2 id="insight-title">From job alerts to market intelligence.</h2>
+    <div class="journey" data-journey>
+      <!-- Stage 1 -->
+      <div class="step" data-step="0">
+        <span class="step-n">01</span>
+        <h3>Collect</h3>
+        <p>A daily trigger finds the latest LinkedIn and Indeed job alert emails, then pulls out the key text and job links.</p>
+        <a class="see lk" href="../../assets/img/bcl/real-alert.jpg" data-viewer="evidence" data-caption="A real LinkedIn job alert, as it arrives"><span class="ul">See a real alert</span><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="panel" data-panel="0" aria-label="Stage 1: a job alert email">
+        <div class="panel-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>INBOX · JOB ALERTS</span><span class="src"><span class="on">LinkedIn</span><span>Indeed</span></span></div>
+        <div class="mail-meta">
+          <span>From</span><b>LinkedIn Job Alerts</b>
+          <span>Subject</span><span>Senior Legal Counsel: starting at £80K/year</span>
         </div>
-        <div class="rev">
-          <p>I turned the spreadsheet data into actionable insight.</p>
-          <p>At the end of each quarter, a report is generated automatically, showing the latest trends in the exact markets BCL recruits in.</p>
+        <div class="mail-body">
+          <span class="li-mark" aria-hidden="true">Linked<i>in</i></span>
+          <p class="mail-title">Your job alert for <b>legal counsel</b></p>
+          <ul class="jobs">
+            <li class="job tracked"><span class="logo" style="background:#2F3B4C">N</span><span><span class="job-t">Senior Legal Counsel</span><span class="tag">TRACKED</span><br><span class="job-m">Northgate Capital Holdings · Solihull (Hybrid)</span><br><span class="job-s">£80K–£90K / year</span></span></li>
+            <li class="job"><span class="logo" style="background:#24505E">H</span><span><span class="job-t">Junior Costs Negotiator</span><br><span class="job-m">Harlow &amp; Penn LLP · Birmingham (Hybrid)</span></span></li>
+            <li class="job"><span class="logo" style="background:#3A3936">C</span><span><span class="job-t">Data Protection Lawyer</span><br><span class="job-m">Corvane &amp; Co Solicitors · Birmingham</span></span></li>
+            <li class="job"><span class="logo" style="background:#2E5A4E">B</span><span><span class="job-t">Solicitor – Housing Management</span><br><span class="job-m">Brookfold Housing Trust · Worcester (Hybrid)</span></span></li>
+            <li class="job"><span class="logo" style="background:#5B4A6B">L</span><span><span class="job-t">Legal Counsel, Product</span><br><span class="job-m">Lumen Pay · London</span></span></li>
+            <li class="job"><span class="logo" style="background:#7A5A3A">F</span><span><span class="job-t">Head of Legal</span><br><span class="job-m">Ferrow Retail Group · Manchester</span></span></li>
+          </ul>
         </div>
       </div>
 
-      <div class="report-stats">
-        <div class="stat rev">
-          <span class="stat-num"><span data-count="590">590</span></span>
-          <span class="stat-label">in-house legal vacancies tracked in ten weeks</span>
-        </div>
-        <div class="stat rev">
-          <span class="stat-num"><span data-count="511">511</span></span>
-          <span class="stat-label">companies hiring</span>
-        </div>
-        <p class="stat-note">From the trial edition, 18 September – 27 November 2026.</p>
+      <!-- Stage 2 -->
+      <div class="step" data-step="1">
+        <span class="step-n">02</span>
+        <h3>Classify</h3>
+        <p>Claude, via the API, decides whether to keep, filter or review each job, and assigns a region using BCL’s geographic rules. Apps Script then applies any manual overrides.</p>
+        <p>Law firms, charities and recruitment agencies are filtered out at source.</p>
+      </div>
+      <div class="panel" data-panel="1" aria-label="Stage 2: each job classified">
+        <div class="panel-bar"><span><b>CLASSIFY</b> · CLAUDE API</span><span>6 JOBS</span></div>
+        <table class="cls">
+          <thead><tr><th scope="col">Decision</th><th scope="col">Job</th><th scope="col">Region</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr class="tracked"><td><span class="dec keep">KEEP</span></td><td>Senior Legal Counsel<span class="co">Northgate Capital Holdings</span></td><td>West Midlands</td><td class="why">In-house role</td></tr>
+            <tr><td><span class="dec filter">FILTER</span></td><td>Junior Costs Negotiator<span class="co">Harlow &amp; Penn LLP</span></td><td>–</td><td class="why">Law firm</td></tr>
+            <tr><td><span class="dec filter">FILTER</span></td><td>Data Protection Lawyer<span class="co">Corvane &amp; Co Solicitors</span></td><td>–</td><td class="why">Law firm</td></tr>
+            <tr><td><span class="dec review">REVIEW</span></td><td>Solicitor – Housing Management<span class="co">Brookfold Housing Trust</span></td><td>West Midlands</td><td class="why">May be a charity</td></tr>
+            <tr><td><span class="dec keep">KEEP</span></td><td>Legal Counsel, Product<span class="co">Lumen Pay</span></td><td>London</td><td class="why">In-house role</td></tr>
+            <tr><td><span class="dec keep">KEEP</span></td><td>Head of Legal<span class="co">Ferrow Retail Group</span></td><td>North West</td><td class="why">In-house role</td></tr>
+          </tbody>
+        </table>
+        <div class="override"><span>APPS SCRIPT · MANUAL OVERRIDES</span><b>none today</b></div>
       </div>
 
-      <!-- Report carousel. Add a page: copy an <li class="slide">, point it at the image
-           in assets/img/bcl/ and give it a caption. Pages are 1169 × 1608. -->
-      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Pages from the quarterly report">
-        <div class="carousel-bar">
-          <span class="label">THE REPORT</span>
-          <div class="carousel-ctrl">
-            <button type="button" data-prev aria-label="Previous page">←</button>
-            <output aria-live="polite">01 / 04</output>
-            <button type="button" data-next aria-label="Next page">→</button>
+      <!-- Stage 3 -->
+      <div class="step" data-step="2">
+        <span class="step-n">03</span>
+        <h3>Organise</h3>
+        <p>Apps Script removes duplicates, sends each job to the right tab and assigns every new lead to a consultant.</p>
+        <a class="see lk" href="../../assets/img/bcl/real-sheet.jpg" data-viewer="evidence" data-caption="The real New Leads tab (staff IDs blurred)"><span class="ul">See the real sheet</span><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="panel" data-panel="2" aria-label="Stage 3: the leads spreadsheet">
+        <div class="panel-bar"><span><b>BCL LEADS TRACKER</b></span><span>SHEETS</span></div>
+        <div class="gs">
+          <p class="gs-tablabel"><b>NEW LEADS</b><span>3 NEW · 1 DUPLICATE REMOVED</span></p>
+          <table>
+            <thead><tr><th scope="col">Job Title</th><th scope="col">Company</th><th scope="col">Town</th><th scope="col">Staff ID</th></tr></thead>
+            <tbody>
+              <tr class="tracked"><td>Senior Legal Counsel</td><td>Northgate Capital Holdings</td><td>Solihull</td><td class="staff">C-04</td></tr>
+              <tr><td>Legal Counsel, Product</td><td>Lumen Pay</td><td>London</td><td class="staff">C-11</td></tr>
+              <tr><td>Head of Legal</td><td>Ferrow Retail Group</td><td>Manchester</td><td class="staff">C-07</td></tr>
+              <tr class="dupe"><td>Legal Counsel, Product</td><td>Lumen Pay</td><td>London</td><td><span class="dupe-tag">DUPLICATE</span></td></tr>
+            </tbody>
+          </table>
+          <p class="gs-tablabel"><b>FILTERED OUT</b><span>2</span></p>
+          <table>
+            <thead><tr><th scope="col">Job Title</th><th scope="col">Company</th><th scope="col">Town</th><th scope="col">Reason</th></tr></thead>
+            <tbody>
+              <tr><td>Junior Costs Negotiator</td><td>Harlow &amp; Penn LLP</td><td>Birmingham</td><td>Law firm</td></tr>
+              <tr><td>Data Protection Lawyer</td><td>Corvane &amp; Co Solicitors</td><td>Birmingham</td><td>Law firm</td></tr>
+            </tbody>
+          </table>
+          <div class="gs-tabs" aria-hidden="true"><span class="on">New Leads</span><span>Other</span><span>Needs Review (1)</span><span>Filtered Out</span><span>Company Blocklist</span><span>Job Title Blocklist</span></div>
+        </div>
+      </div>
+
+      <!-- Stage 4 -->
+      <div class="step" data-step="3">
+        <span class="step-n">04</span>
+        <h3>Deliver</h3>
+        <p>The system adds job descriptions where available, then emails the updated spreadsheet to the consultants, ready for CRM import.</p>
+      </div>
+      <div class="panel panel-send" data-panel="3" aria-label="Stage 4: the leads emailed to consultants">
+        <div class="panel-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>OUTBOX</span><span></span></div>
+        <span class="stamp" aria-hidden="true">SENT</span>
+        <div class="send">
+          <div class="send-meta">
+            <span>From</span><b>BCL Job Tracker</b>
+            <span>To</span><span>Consultants</span>
+            <span>Subject</span><span>New in-house leads · 1 Dec 2026</span>
+          </div>
+          <p class="send-body">3 new leads today, with job descriptions added where available. The updated sheet is attached, ready for CRM import.</p>
+          <span class="attach"><svg viewBox="0 0 18 22" fill="none" aria-hidden="true"><path d="M1.5 1.5h10l5 5v14h-15z" stroke="#1A1916" stroke-width="1.2"/><path d="M4.5 10.5h9M4.5 13.5h9M4.5 16.5h9M9 10.5v6" stroke="#A32942" stroke-width="1.2"/></svg><span>New Leads · 1 Dec 2026<small>Spreadsheet · 3 new leads</small></span></span>
+          <div class="lead-card tracked">
+            <div class="row1"><b>Senior Legal Counsel</b><span>C-04</span></div>
+            <p class="desc">Northgate Capital Holdings · Solihull (Hybrid) · £80K–£90K<br>Job description added</p>
+            <div class="crm"><span>CRM</span><span class="ok">✓ Ready to import</span></div>
           </div>
         </div>
-        <ol class="slides" tabindex="0" aria-label="Report pages, scroll sideways">
-          <li class="slide" aria-roledescription="slide">
-            <figure style="margin:0">
-              <a class="page" href="../../assets/img/bcl/report-headlines.jpg" target="_blank" rel="noopener">
-                <img src="../../assets/img/bcl/report-headlines.jpg" alt="Report page one, Headlines: 590 in-house legal vacancies in ten weeks, up 7%, with more than half in London. Key findings cover London's share, tech as the biggest hirer, mid-level counsel, regulation and PQE." width="1169" height="1608" loading="lazy">
-              </a>
-              <figcaption>01 · Headlines</figcaption>
-            </figure>
-          </li>
-          <li class="slide" aria-roledescription="slide">
-            <figure style="margin:0"><div class="page ph">[REPORT PAGE]</div><figcaption>02 · [PAGE TITLE]</figcaption></figure>
-          </li>
-          <li class="slide" aria-roledescription="slide">
-            <figure style="margin:0"><div class="page ph">[REPORT PAGE]</div><figcaption>03 · [PAGE TITLE]</figcaption></figure>
-          </li>
-          <li class="slide" aria-roledescription="slide">
-            <figure style="margin:0"><div class="page ph">[REPORT PAGE]</div><figcaption>04 · [PAGE TITLE]</figcaption></figure>
-          </li>
-        </ol>
       </div>
     </div>
   </section>
 
-  <section class="closing rev">
-    <p>It started as a way to stop losing leads. <em>Now it shows BCL where the market is heading.</em></p>
+  <!-- 4. The extra mile, and the report it became -->
+  <section class="mile" data-inview>
+    <span class="label rev">THE EXTRA MILE</span>
+    <h2 class="rev">I realised I had captured <em>the entire job market</em> BCL cares about.</h2>
+    <div class="mile-rule" aria-hidden="true"></div>
+    <p class="mile-facts rev"><span>590 vacancies</span><span>511 employers</span><span>10 weeks</span><span>Q4 2026 trial edition</span></p>
+  </section>
+
+  <section class="report" aria-labelledby="report-title">
+    <h2 id="report-title" class="visually-hidden">The quarterly report</h2>
+    <div class="report-about">
+      <div class="rev"><span class="label">WHAT IT IS</span><p>A quarterly report on how trends are changing in the in-house legal job market.</p></div>
+      <div class="rev"><span class="label">HOW BCL USES IT</span><p>The insights inform consultants and feed into BCL’s end-of-quarter reports.</p></div>
+    </div>
+
+    <div class="reader" data-carousel aria-roledescription="carousel" aria-label="Pages of the In-House Legal Vacancy Report">
+      <div class="reader-bar">
+        <span class="label">THE REPORT · 10 PAGES</span>
+        <div class="reader-ctrl">
+          <button type="button" class="circle" data-prev aria-label="Previous pages">←</button>
+          <output aria-live="polite">01 / 10</output>
+          <button type="button" class="circle" data-next aria-label="Next pages">→</button>
+        </div>
+      </div>
+      <ol class="slides" tabindex="0" aria-label="Report pages, scroll sideways">
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-01.jpg" data-viewer="report" data-caption="01 · Cover">
+              <span class="page"><img src="../../assets/img/bcl/report-01-sm.jpg" alt="Report cover: In-House Legal Vacancy Report, Q4 2026 trial edition. 590 in-house legal vacancies tracked across the UK." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>01</b>Cover</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-02.jpg" data-viewer="report" data-caption="02 · Headlines">
+              <span class="page"><img src="../../assets/img/bcl/report-02-sm.jpg" alt="Headlines: 590 in-house legal vacancies in Q4 2026, with more than half in London. Five key findings." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>02</b>Headlines</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-03.jpg" data-viewer="report" data-caption="03 · Demand over time">
+              <span class="page"><img src="../../assets/img/bcl/report-03-sm.jpg" alt="Demand over time: weekly vacancies, peaking at 70 in the week of 9 November." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>03</b>Demand over time</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-04.jpg" data-viewer="report" data-caption="04 · Where the roles are">
+              <span class="page"><img src="../../assets/img/bcl/report-04-sm.jpg" alt="Where the roles are: map of vacancies by BCL region. London takes 57%." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>04</b>Where the roles are</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-05.jpg" data-viewer="report" data-caption="05 · Who’s hiring">
+              <span class="page"><img src="../../assets/img/bcl/report-05-sm.jpg" alt="Who’s hiring: vacancies by sector. Tech and banking hire the most in-house lawyers." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>05</b>Who’s hiring</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-06.jpg" data-viewer="report" data-caption="06 · Seniority mix">
+              <span class="page"><img src="../../assets/img/bcl/report-06-sm.jpg" alt="Seniority mix: mid-level counsel make up over half of all hiring." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>06</b>Seniority mix</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-07.jpg" data-viewer="report" data-caption="07 · Sector by region">
+              <span class="page"><img src="../../assets/img/bcl/report-07-sm.jpg" alt="Sector by region: finance and tech cluster in London; industry hires across the regions." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>07</b>Sector by region</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-08.jpg" data-viewer="report" data-caption="08 · Skills in demand">
+              <span class="page"><img src="../../assets/img/bcl/report-08-sm.jpg" alt="Skills in demand: regulation and compliance top employers’ wish lists." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>08</b>Skills in demand</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-09.jpg" data-viewer="report" data-caption="09 · Experience asked for">
+              <span class="page"><img src="../../assets/img/bcl/report-09-sm.jpg" alt="Experience asked for: most roles want 2–5 years’ post-qualification experience." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>09</b>Experience asked for</span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="../../assets/img/bcl/report-10.jpg" data-viewer="report" data-caption="10 · How the report is built">
+              <span class="page"><img src="../../assets/img/bcl/report-10-sm.jpg" alt="Method: how the report is built, its sources, scope and rules." width="720" height="1019" loading="lazy"></span>
+              <span class="cap"><b>10</b>How the report is built</span>
+            </a>
+          </li>
+      </ol>
+      <p class="reader-note">Click a page to read it full size.</p>
+    </div>
+  </section>
+
+  <!-- 5. Impact. Numbers about the work itself, still to fill in.
+       When a figure is known, write it as <span data-count="25">25</span> to count up on scroll. -->
+  <section class="impact" aria-label="Impact">
+    <span class="label rev">IMPACT</span>
+    <div class="impact-grid">
+      <div class="impact-cell rev"><span class="impact-num">[NUMBER]</span><span class="impact-label">[WHAT IT MEASURES]</span></div>
+      <div class="impact-cell rev"><span class="impact-num">[NUMBER]</span><span class="impact-label">[WHAT IT MEASURES]</span></div>
+      <div class="impact-cell rev"><span class="impact-num">[NUMBER]</span><span class="impact-label">[WHAT IT MEASURES]</span></div>
+    </div>
   </section>
 
   <section class="prose rev">
     <h2>What I learnt</h2>
-    <p>[YOUR WRITE-UP. A FEW SHORT PARAGRAPHS ON WHAT SURPRISED YOU, WHAT WAS HARD, AND WHAT YOU'D DO DIFFERENTLY.]</p>
-    <p>[SECOND PARAGRAPH]</p>
+    <p>[A FEW SHORT PARAGRAPHS: WHAT SURPRISED YOU, WHAT WAS HARD, WHAT YOU'D DO DIFFERENTLY]</p>
   </section>
 
   <nav class="next-nav rev" aria-label="More projects">
@@ -300,6 +308,22 @@
     <a href="https://github.com/Oli-Levine" class="lk" rel="me"><span class="ul">GitHub</span></a>
   </div>
 </footer>
+
+<!-- Page viewer: opens report pages and screenshots at a readable size. -->
+<dialog class="viewer" aria-label="Page viewer">
+  <div class="viewer-inner">
+    <div class="viewer-bar">
+      <span class="cap" data-viewer-caption></span>
+      <span class="ctrls">
+        <button type="button" class="circle" data-viewer-prev aria-label="Previous page">←</button>
+        <output data-viewer-count></output>
+        <button type="button" class="circle" data-viewer-next aria-label="Next page">→</button>
+        <button type="button" class="circle" data-viewer-close aria-label="Close">✕</button>
+      </span>
+    </div>
+    <div class="viewer-scroll" data-viewer-scroll><img alt="" data-viewer-img></div>
+  </div>
+</dialog>
 
 <script src="../../assets/js/site.js" defer></script>
 </body>
