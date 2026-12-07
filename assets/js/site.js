@@ -105,4 +105,137 @@
       if (steps) el.setAttribute('data-step', steps);
     });
   }
+  /* ---------- Carousel ----------
+     [data-carousel] wraps an .slides scroller (CSS scroll-snap does the work),
+     [data-prev]/[data-next] buttons and an <output> counter. */
+  document.querySelectorAll('[data-carousel]').forEach(function (root) {
+    var track = root.querySelector('.slides');
+    var slides = track ? track.children : [];
+    var prev = root.querySelector('[data-prev]');
+    var next = root.querySelector('[data-next]');
+    var out = root.querySelector('output');
+    if (!track || !slides.length) return;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var step = function () {
+      if (slides.length < 2) return track.clientWidth;
+      return slides[1].offsetLeft - slides[0].offsetLeft;
+    };
+    var index = function () { return Math.round(track.scrollLeft / step()); };
+    var sync = function () {
+      var maxed = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+      var i = maxed ? slides.length - 1 : Math.min(slides.length - 1, index());
+      if (out) out.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = maxed;
+    };
+    var go = function (dir) {
+      track.scrollTo({ left: (index() + dir) * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    var raf = 0;
+    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+  /* ---------- Journey (BCL) ----------
+     Desktop: steps scroll on the left, the matching panel is shown in one sticky slot.
+     Phones: each panel sits under its step and "plays" when it scrolls into view. */
+  var journey = document.querySelector('[data-journey]');
+  if (journey) {
+    var steps = Array.prototype.slice.call(journey.querySelectorAll('[data-step]'));
+    var panels = Array.prototype.slice.call(journey.querySelectorAll('[data-panel]'));
+    var wide = window.matchMedia('(min-width: 901px)');
+    var setActive = function (i) {
+      steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+      panels.forEach(function (p, k) {
+        p.classList.toggle('is-active', k === i);
+        if (k === i) p.classList.add('played');
+      });
+    };
+    if (!hasIO) {
+      panels.forEach(function (p) { p.classList.add('played', 'is-active'); });
+    } else {
+      setActive(0);
+      var stepIO = new IntersectionObserver(function (entries) {
+        if (!wide.matches) return;
+        entries.forEach(function (e) {
+          if (e.isIntersecting) setActive(steps.indexOf(e.target));
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      steps.forEach(function (s) { stepIO.observe(s); });
+      var panelIO = new IntersectionObserver(function (entries) {
+        if (wide.matches) return;
+        entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('played'); });
+      }, { rootMargin: '0px 0px -25% 0px' });
+      panels.forEach(function (p) { panelIO.observe(p); });
+    }
+  }
+
+  /* ---------- Viewer ----------
+     Links with data-viewer="group" open their image in the <dialog class="viewer">,
+     with prev/next through the rest of the group. Without JS they open the image itself. */
+  var dlg = document.querySelector('dialog.viewer');
+  if (dlg && typeof dlg.showModal === 'function') {
+    var vImg = dlg.querySelector('[data-viewer-img]');
+    var vCap = dlg.querySelector('[data-viewer-caption]');
+    var vCount = dlg.querySelector('[data-viewer-count]');
+    var vPrev = dlg.querySelector('[data-viewer-prev]');
+    var vNext = dlg.querySelector('[data-viewer-next]');
+    var vScroll = dlg.querySelector('[data-viewer-scroll]');
+    var group = [], at = 0;
+    var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var buildGroup = function (name) {
+      var seen = {}, list = [];
+      document.querySelectorAll('[data-viewer="' + name + '"]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (seen[href]) return;
+        seen[href] = true;
+        var img = a.querySelector('img');
+        list.push({ href: href, caption: a.getAttribute('data-caption') || '', alt: (img && img.alt) || a.getAttribute('data-caption') || '' });
+      });
+      list.sort(function (x, y) { return x.href < y.href ? -1 : x.href > y.href ? 1 : 0; });
+      return list;
+    };
+    var show = function (i) {
+      at = Math.max(0, Math.min(group.length - 1, i));
+      var item = group[at];
+      vImg.src = item.href; vImg.alt = item.alt; vCap.textContent = item.caption;
+      vCount.textContent = group.length > 1 ? pad2(at + 1) + ' / ' + pad2(group.length) : '';
+      vPrev.hidden = vNext.hidden = group.length < 2;
+      vPrev.disabled = at === 0; vNext.disabled = at === group.length - 1;
+      vScroll.scrollTop = 0;
+      vImg.onload = function () { vImg.classList.toggle('landscape', vImg.naturalWidth > vImg.naturalHeight); };
+    };
+    document.querySelectorAll('[data-viewer]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        group = buildGroup(a.getAttribute('data-viewer'));
+        var href = a.getAttribute('href');
+        var idx = 0;
+        group.forEach(function (g, k) { if (g.href === href) idx = k; });
+        show(idx);
+        document.body.classList.add('viewer-open');
+        dlg.showModal();
+        dlg.querySelector('[data-viewer-close]').focus();
+      });
+    });
+    vPrev.addEventListener('click', function () { show(at - 1); });
+    vNext.addEventListener('click', function () { show(at + 1); });
+    dlg.querySelector('[data-viewer-close]').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('close', function () { document.body.classList.remove('viewer-open'); });
+    dlg.addEventListener('click', function (e) {
+      // click on the dark backdrop (outside the image) closes
+      if (e.target === dlg || e.target === vScroll) dlg.close();
+    });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+    });
+  }
 })();

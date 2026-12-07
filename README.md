@@ -6,7 +6,7 @@ A static site written in plain HTML, CSS and JS. There's no build step and no de
 index.html                       Home
 about/index.html                 "More about me" (a stub until the destination is decided)
 projects/fantasy-tennis/         Case study 01
-projects/bcl-job-tracker/        Case study 02 (layout done, copy still to write)
+projects/bcl-job-tracker/        Case study 02 (BCL job tracker & insights)
 projects/dissertation/           Case study 03 (layout done, copy still to write)
 404.html
 assets/css/base.css              Shared tokens, header, footer, links, motion
@@ -33,12 +33,14 @@ Search for `[` to find every placeholder:
 
 - the closing line in the footer (it's repeated in each page's footer)
 - the About page and where "More about me" should go
-- the BCL one-liner and case study copy
+- BCL: "What I learnt"
 - the dissertation question, title, abstract, AI research, findings and the Fig. 1 caption
   (Fig. 1 is illustrative, so swap it for a real chart)
 - "What I learnt" on each case study
 
-When a BCL figure is ready, write it as `<span data-count="25">25</span>` and it will count up on scroll.
+Any number written as `<span data-count="25">25</span>` counts up on scroll.
+
+BCL report pages are `assets/img/bcl/report-NN.jpg` (1600px, opened in the viewer) and `report-NN-sm.jpg` (720px thumbnails), rendered from the PDF. For a new edition, re-render both and update the captions.
 
 ## Motion
 
