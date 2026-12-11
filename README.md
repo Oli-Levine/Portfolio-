@@ -31,12 +31,10 @@ The 404 page uses root-relative links, so it is correct when the site is served 
 
 Search for `[` to find every placeholder:
 
-- the closing line in the footer (it's repeated in each page's footer)
 - the About page and where "More about me" should go
-- BCL: "What I learnt"
 - the dissertation question, title, abstract, AI research, findings and the Fig. 1 caption
   (Fig. 1 is illustrative, so swap it for a real chart)
-- "What I learnt" on each case study
+- "What I learnt" on the dissertation page
 
 Any number written as `<span data-count="25">25</span>` counts up on scroll.
 
