@@ -31,7 +31,7 @@ The 404 page uses root-relative links, so it is correct when the site is served 
 
 Search for `[` to find every placeholder:
 
-- the About page and where "More about me" should go
+- About page photos: swap each `.ph` placeholder in `about/index.html` for an `<img>` (2–3 per story)
 - the dissertation question, title, abstract, AI research, findings and the Fig. 1 caption
   (Fig. 1 is illustrative, so swap it for a real chart)
 - "What I learnt" on the dissertation page
