@@ -128,6 +128,8 @@ html { scroll-behavior: smooth; }
 .snap[data-pos="0"] { z-index: 3; transform: rotate(-2deg); }
 .snap[data-pos="1"] { z-index: 2; transform: translate(14px, 8px) rotate(3.5deg); }
 .snap[data-pos="2"] { z-index: 1; transform: translate(-12px, 14px) rotate(-6deg); }
+.snap[data-pos]:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]) { z-index: 0; opacity: 0; transform: translate(-12px, 14px) rotate(-6deg); }
+.snap[data-pos]:not([data-pos="0"]) figcaption { visibility: hidden; }
 .snap.fly { z-index: 4; transform: translate(-72%, -4%) rotate(-14deg); }
 .stack:hover .snap[data-pos="0"]:not(.fly) { transform: translateY(-4px) rotate(-1deg); }
 .stack-hint {
