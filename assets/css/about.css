@@ -299,3 +299,6 @@ html { scroll-behavior: smooth; }
   .q-why .q-kicker { margin-bottom: 44px; }
   .stack { width: min(100%, 290px); }
 }
+
+/* No closing line on this page: line the contact links up with the content. */
+.about .site-footer { max-width: 1120px; padding-top: 56px; }
