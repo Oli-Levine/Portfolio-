@@ -14,20 +14,12 @@
 
 html { scroll-behavior: smooth; }
 
-/* ---------- Hero ---------- */
-.about-hero { padding-top: 80px; }
-.about-kicker { color: var(--teal); letter-spacing: .1em; }
-.about-title {
-  max-width: 20ch; font-family: var(--serif); font-weight: 400; text-wrap: balance;
-  font-size: clamp(38px, 5.2vw, 62px); line-height: 1.08; letter-spacing: -.02em;
-}
-
 /* ---------- The question bar ---------- */
 .qs { position: relative; }
 .qbar { display: none; }
 .js .qbar {
   display: block; position: sticky; top: 14px; z-index: 20;
-  width: fit-content; max-width: calc(100% - 2 * var(--gutter)); margin: 56px auto 0;
+  width: fit-content; max-width: calc(100% - 2 * var(--gutter)); margin: 64px auto 0;
 }
 .qbar-btn {
   display: flex; align-items: center; gap: 14px; width: 100%;
@@ -69,7 +61,14 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Question sections ---------- */
 .q { scroll-margin-top: 84px; padding-top: 120px; }
-.q-who { padding-top: 88px; }
+/* Section 1 has no visible title: the bar above it is the heading */
+.q-who { padding-top: 64px; }
+.js .who-title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.who-head { align-items: center; text-align: center; margin-bottom: 88px; }
+.who-head .q-intro { max-width: 560px; }
 .q-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 64px; }
 .q-n { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--teal); }
 .q-head h2 {
@@ -227,11 +226,12 @@ html { scroll-behavior: smooth; }
   .pcards { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
 }
 @media (max-width: 640px) {
-  .about-hero { padding-top: 40px; }
-  .js .qbar { margin-top: 40px; top: 10px; }
-  .q-who { padding-top: 64px; }
+  .js .qbar { margin-top: 32px; top: 10px; }
+  .q-who { padding-top: 48px; }
+  .who-head { margin-bottom: 56px; }
   .qbar-btn { gap: 10px; padding: 9px 12px 9px 14px; }
-  .qbar-label { display: none; }
+  .qbar-n { display: none; }
+  .qbar-label { font-size: 10px; }
   .qbar-q { font-size: 19px; min-width: 8.6em; }
   .q { padding-top: 96px; scroll-margin-top: 72px; }
   .q-why, .q-what { padding-top: 120px; }
