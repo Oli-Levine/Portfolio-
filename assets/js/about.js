@@ -12,7 +12,7 @@
     var btn = bar.querySelector('.qbar-btn');
     var menu = bar.querySelector('.qmenu');
     var textEl = bar.querySelector('[data-qbar-text]');
-    var numEl = bar.querySelector('[data-qbar-n]');
+    var steps = Array.prototype.slice.call(bar.querySelectorAll('.qbar-steps i'));
     var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
     var questions = sections.map(function (s) { return s.getAttribute('data-question'); });
     var current = -1;
@@ -49,7 +49,7 @@
       if (i === current) return;
       current = i;
       retype(questions[i]);
-      numEl.textContent = pad(i + 1) + '/' + pad(questions.length);
+      steps.forEach(function (el, k) { el.classList.toggle('on', k <= i); });
       btn.setAttribute('aria-label', 'Jump to a question. Current question: ' + questions[i]);
       links.forEach(function (a, k) {
         if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
