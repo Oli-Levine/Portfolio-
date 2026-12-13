@@ -17,7 +17,6 @@
     var questions = sections.map(function (s) { return s.getAttribute('data-question'); });
     var current = -1;
     var timer = null;
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
     var retype = function (target) {
       clearTimeout(timer);
@@ -141,4 +140,74 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flick(); }
     });
   });
+
+  /* ---------- Reasoning chain (section 02) ----------
+     Words light up one by one as the list scrolls through the viewport; the
+     thread on the left follows the current word and each step's dot fills as
+     it is reached. Without JS, or with reduced motion, everything shows lit. */
+  var chain = document.querySelector('[data-chain]');
+  if (chain && !reduceMotion) {
+    var fill = document.createElement('span');
+    fill.className = 'chain-fill';
+    fill.setAttribute('aria-hidden', 'true');
+    chain.insertBefore(fill, chain.firstChild);
+
+    // Wrap each word in a span, keeping inline elements (em, .scribble) intact.
+    var wrapWords = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span');
+            w.className = 'w';
+            w.textContent = part;
+            frag.appendChild(w);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrapWords(child);
+        }
+      });
+    };
+    var items = Array.prototype.slice.call(chain.querySelectorAll('li'));
+    items.forEach(function (li) { wrapWords(li.querySelector('p')); });
+    var words = Array.prototype.slice.call(chain.querySelectorAll('.w'));
+    var scribbles = Array.prototype.slice.call(chain.querySelectorAll('.scribble'));
+    chain.classList.add('is-live');
+
+    var lastLit = -1;
+    var paint = function () {
+      chainTick = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var r = chain.getBoundingClientRect();
+      // 0 when the list's top reaches 78% of the screen; 1 when its bottom reaches 55%.
+      var p = (vh * 0.78 - r.top) / (r.height + vh * 0.23);
+      p = Math.max(0, Math.min(1, p));
+      var lit = Math.round(p * words.length) - 1;
+      if (lit === lastLit) return;
+      lastLit = lit;
+      words.forEach(function (w, i) { w.classList.toggle('lit', i <= lit); });
+      items.forEach(function (li) { li.classList.toggle('on', li.querySelector('.w').classList.contains('lit')); });
+      scribbles.forEach(function (sc) {
+        var ws = sc.querySelectorAll('.w');
+        sc.classList.toggle('drawn', ws[ws.length - 1].classList.contains('lit'));
+      });
+      var y = 0;
+      if (lit >= 0) {
+        var wr = words[Math.min(lit, words.length - 1)].getBoundingClientRect();
+        y = wr.top + wr.height / 2 - r.top - 14;
+        if (lit >= words.length - 1) y = r.height;
+      }
+      fill.style.setProperty('--fill', Math.max(0, y) + 'px');
+    };
+    var chainTick = false;
+    var onChainScroll = function () {
+      if (!chainTick) { chainTick = true; requestAnimationFrame(paint); }
+    };
+    window.addEventListener('scroll', onChainScroll, { passive: true });
+    window.addEventListener('resize', function () { lastLit = -2; onChainScroll(); });
+    paint();
+  }
 })();
