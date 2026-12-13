@@ -85,6 +85,7 @@
                 <svg viewBox="0 0 259 355" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of our cycle route from Glasgow to Manchester">
                   <defs>
                     <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+                    <filter id="sketch-line" filterUnits="userSpaceOnUse" x="-50" y="-50" width="800" height="200"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
                     <clipPath id="trail-clip"><rect width="259" height="355" rx="6"/></clipPath>
                   </defs>
                   <g clip-path="url(#trail-clip)">
@@ -134,17 +135,19 @@
       </div>
     </section>
 
-    <!-- 02 · Why AI start-ups? (a dark band: the reasoning as a chain that lights up as you scroll) -->
+    <!-- 02 · Why AI start-ups? (the reasoning as a hand-drawn sum) -->
     <section id="why" class="q q-why" data-question="Why AI start-ups?" aria-labelledby="why-title">
       <div class="wrap">
         <h2 id="why-title" class="q-kicker rev"><span>02</span>Why AI start-ups?</h2>
-        <ol class="chain" data-chain>
-          <li class="big"><p>AI is changing the <em>entire world.</em></p></li>
-          <li class="big"><p>As someone at the start of their career, I need to be <span class="scribble">at&nbsp;the centre of that change,</span></p></li>
-          <li class="big"><p>which leads me to <em>AI&nbsp;start&#8209;ups.</em></p></li>
-          <li><p>Since reaching this conclusion, I've turned my focus to these projects, and I've found the process of building a system or product very rewarding.</p></li>
-          <li><p>It has confirmed my decision to pursue a role that involves building and creating real&nbsp;solutions.</p></li>
-        </ol>
+        <div class="sum">
+          <p class="sum-row rev"><span class="sum-op" aria-hidden="true"></span><span class="sum-text">AI is changing the <em>entire world.</em></span></p>
+          <p class="sum-row rev"><span class="sum-op" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" filter="url(#sketch-line)" d="M20 5c.6 10 .2 20-.6 30"/><path pathLength="1" filter="url(#sketch-line)" d="M5 20.5c10-.8 20-1 30 .4"/></svg></span><span class="visually-hidden">Plus: </span><span class="sum-text">I'm at the start of my career, and I need to be at the centre of that change.</span></p>
+          <div class="sum-rule rev" aria-hidden="true"><svg viewBox="0 0 600 12" preserveAspectRatio="none"><path pathLength="1" d="M2 7C120 4 240 8.5 360 6s200-2.5 236 1"/></svg></div>
+          <p class="sum-row sum-total rev"><span class="sum-op" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" filter="url(#sketch-line)" d="M6 14.5c9-.8 19-.9 28 .3"/><path pathLength="1" filter="url(#sketch-line)" d="M6 25.5c9.5-.6 18.5-.4 28 .5"/></svg></span><span class="visually-hidden">Equals: </span><span class="sum-text"><em>AI&nbsp;start&#8209;ups.</em></span></p>
+        </div>
+        <div class="sum-after rev">
+          <p>Since reaching this conclusion, I've turned my focus to these projects, and I've found the process of building a system or product very rewarding. It has confirmed my decision to pursue a role that involves building and creating real&nbsp;solutions.</p>
+        </div>
       </div>
     </section>
 

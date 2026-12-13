@@ -151,39 +151,34 @@ html { scroll-behavior: smooth; }
 }
 
 /* ---------- 02 · Why AI start-ups? ---------- */
-.q-why { margin-top: 168px; padding: 128px 0 144px; background: var(--teal-deep); color: var(--paper); }
-.q-why .q-kicker { color: #A9D0C8; margin-bottom: 64px; }
-
-/* The reasoning, one step per line, joined by a thread that fills as you read. */
-.chain { --thread: 12px; position: relative; max-width: 940px; list-style: none; margin: 0; padding: 0 0 0 64px; }
-.chain::before, .chain-fill {
-  content: ""; position: absolute; left: var(--thread); top: 14px; width: 2px; border-radius: 1px;
+/* The argument set as a sum: two lines, a hand-drawn rule, the answer. */
+.q-why { --op: 64px; }
+.q-why .wrap { padding-top: 56px; border-top: 1px solid var(--teal-line); }
+.q-why .q-kicker { margin-bottom: 64px; }
+.sum { max-width: 980px; }
+.sum-row { display: grid; grid-template-columns: var(--op) minmax(0, 1fr); align-items: baseline; }
+.sum-row + .sum-row { margin-top: 28px; }
+.sum-text { text-wrap: balance; font-family: var(--serif); font-size: clamp(28px, 3.5vw, 46px); line-height: 1.16; letter-spacing: -.02em; }
+.sum-text em { font-style: italic; color: var(--teal); }
+.sum-op { position: relative; align-self: start; height: 1.16em; font-size: clamp(28px, 3.5vw, 46px); }
+.sum-op svg { position: absolute; left: 0; top: 50%; width: .8em; height: .8em; transform: translateY(-50%); overflow: visible; }
+.sum svg path {
+  fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
 }
-.chain::before { bottom: 14px; background: rgba(244, 242, 236, .16); }
-.chain-fill { height: var(--fill, 100%); max-height: calc(100% - 28px); background: #A9D0C8; transition: height .25s linear; }
-.chain li { position: relative; }
-.chain li + li { margin-top: 40px; }
-.chain li.big + li:not(.big) { margin-top: 72px; }
-.chain li::before {
-  content: ""; position: absolute; left: calc(var(--thread) - 64px - 6px + 1px); top: .5em;
-  width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
-  border: 2px solid #A9D0C8; background: #A9D0C8; transition: background-color .3s;
-}
-.chain li:not(.big)::before { top: .62em; }
-.chain.is-live li:not(.on)::before { background: var(--teal-deep); border-color: rgba(244, 242, 236, .32); }
-.chain p { text-wrap: pretty; font-family: var(--serif); font-size: 22px; line-height: 1.55; }
-.chain .big p { font-size: clamp(30px, 3.9vw, 50px); line-height: 1.14; letter-spacing: -.02em; }
-.chain em { font-style: italic; color: #A9D0C8; }
-.chain .w { transition: color .3s; }
-.chain.is-live .w:not(.lit) { color: rgba(244, 242, 236, .24); }
-/* Hand-drawn underline, drawn once its words are lit. */
-.scribble {
-  padding-bottom: .1em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C40 5 70 9.5 110 7S190 3.5 230 6.5 280 8 298 5' fill='none' stroke='%23A9D0C8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 100% .3em;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  transition: background-size .9s var(--ease);
-}
-.chain.is-live .scribble:not(.drawn) { background-size: 0 .3em; }
+.sum-rule { max-width: 760px; margin: 36px 0 30px var(--op); height: 12px; }
+.sum-rule svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sum .sum-rule path { stroke-dasharray: none; stroke-dashoffset: 0; }
+.js .sum-rule svg { clip-path: inset(-10px 100% -10px -10px); transition: clip-path .9s var(--ease) .3s; }
+.js .sum-rule.is-visible svg { clip-path: inset(-10px -10px -10px -10px); }
+.sum-total .sum-text { font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -.03em; }
+.sum-total .sum-op { height: 1em; font-size: clamp(48px, 7vw, 96px); }
+.sum-total .sum-op svg { width: .6em; height: .6em; top: 56%; }
+.js .sum svg path { stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--ease) .35s; }
+.js .sum svg path + path { transition-delay: .6s; }
+.js .is-visible svg path { stroke-dashoffset: 0; }
+.sum-after { max-width: 640px; margin: 80px 0 0 var(--op); padding-top: 24px; border-top: 1px solid var(--hairline); }
+.sum-after p { text-wrap: pretty; font-family: var(--serif); font-size: 20px; line-height: 1.6; color: var(--ink-soft); }
 
 /* ---------- 03 · What do I bring? ---------- */
 /* Footnote-style markers in the sentence point to the project cards beside it. */
@@ -269,12 +264,11 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .caret { animation: none; }
-  .snap, .pcard, .tb, .gr, .gsel, .sp-sheet .crm, .qbar-chev, .ring path, .chain-fill { transition: none; }
+  .snap, .pcard, .tb, .gr, .gsel, .sp-sheet .crm, .qbar-chev, .ring path, .sum svg path, .sum-rule svg { transition: none; }
 }
 
 /* ---------- Tablet / phone ---------- */
 @media (max-width: 900px) {
-  .q-why { margin-top: 120px; padding: 96px 0 104px; }
   .what-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .what-text { position: static; }
   .story, .story:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 44px; }
@@ -297,11 +291,11 @@ html { scroll-behavior: smooth; }
   .q { padding-top: 96px; scroll-margin-top: 72px; }
   .q-head { margin-bottom: 44px; }
   .q-intro, .story p, .what-sub { font-size: 18px; }
-  .chain { --thread: 6px; padding-left: 32px; }
-  .chain li::before { left: calc(var(--thread) - 32px - 6px + 1px); }
-  .chain p { font-size: 19px; }
-  .chain li + li { margin-top: 28px; }
-  .chain li.big + li:not(.big) { margin-top: 48px; }
+  .q-why { --op: 36px; }
+  .sum-row + .sum-row { margin-top: 20px; }
+  .sum-rule { margin: 24px 0 20px var(--op); }
+  .sum-after { margin: 44px 0 0; }
+  .sum-after p { font-size: 18px; }
   .q-why .q-kicker { margin-bottom: 44px; }
   .stack { width: min(100%, 290px); }
 }
