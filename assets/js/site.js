@@ -81,8 +81,11 @@
         var r = el.getBoundingClientRect();
         // 0 when the element's top reaches 80% of the viewport; 1 once it has
         // travelled its own height (or half a screen, if it is short) further.
-        var startY = vh * 0.8;
-        var p = (startY - r.top) / Math.max(r.height, vh * 0.5);
+        // data-progress-start (fraction of the viewport) and data-progress-span
+        // (a multiplier on that distance) let an element start later or move slower.
+        var startY = vh * (parseFloat(el.getAttribute('data-progress-start')) || 0.8);
+        var span = parseFloat(el.getAttribute('data-progress-span')) || 1;
+        var p = (startY - r.top) / (Math.max(r.height, vh * 0.5) * span);
         p = Math.max(0, Math.min(1, p));
         el.style.setProperty('--p', p.toFixed(4));
         var steps = parseInt(el.getAttribute('data-progress'), 10);
