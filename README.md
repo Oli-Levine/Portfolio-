@@ -4,14 +4,14 @@ A static site written in plain HTML, CSS and JS. There's no build step and no de
 
 ```
 index.html                       Home
-about/index.html                 "More about me" (a stub until the destination is decided)
-projects/fantasy-tennis/         Case study 01
-projects/bcl-job-tracker/        Case study 02 (BCL job tracker & insights)
-projects/dissertation/           Case study 03 (layout done, copy still to write)
+about/index.html                 "More about me"
+projects/bcl-job-tracker/        Case study 01 (BCL job tracker & insights)
+projects/fantasy-tennis/         Case study 02
 404.html
 assets/css/base.css              Shared tokens, header, footer, links, motion
-assets/css/{home,tennis,bcl,dissertation}.css   Per-page styles
+assets/css/{home,tennis,bcl,about}.css   Per-page styles
 assets/js/site.js                Scroll reveal, count-up, scroll-linked ball/card
+assets/js/about.js               About page: retyping question bar, photo stacks
 ```
 
 ## Run locally
@@ -31,10 +31,7 @@ The 404 page uses root-relative links, so it is correct when the site is served 
 
 Search for `[` to find every placeholder:
 
-- About page photos: swap each `.ph` placeholder in `about/index.html` for an `<img>` (2–3 per story)
-- the dissertation question, title, abstract, AI research, findings and the Fig. 1 caption
-  (Fig. 1 is illustrative, so swap it for a real chart)
-- "What I learnt" on the dissertation page
+- "Why this portfolio?" on the About page
 
 Any number written as `<span data-count="25">25</span>` counts up on scroll.
 
