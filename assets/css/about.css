@@ -64,10 +64,16 @@ html { scroll-behavior: smooth; }
 /* ---------- Question sections ---------- */
 .q { scroll-margin-top: 84px; padding-top: 120px; }
 /* Section 1 has no visible title: the bar above it is the heading */
-.q-who { padding-top: 64px; }
+.q-who { padding-top: 56px; }
 .who-head { gap: 0; margin-bottom: 88px; }
 .who-head .q-kicker { margin-bottom: 20px; }
-.who-head .q-intro { max-width: 600px; }
+/* The question bar names each section, so the in-page labels are kept for
+   screen readers (and for anyone without JS, where the bar is hidden). */
+.js .q-kicker {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.who-head .q-intro { max-width: 600px; text-wrap: pretty; }
 .q-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 64px; }
 .q-intro { max-width: 600px; font-family: var(--serif); font-size: 21px; line-height: 1.5; color: var(--ink-soft); }
 
@@ -150,13 +156,21 @@ html { scroll-behavior: smooth; }
 
 /* ---------- 02 · Why this portfolio? ---------- */
 .q-why { padding-bottom: 40px; }
-.q-why .wrap { padding-top: 56px; border-top: 1px solid var(--teal-line); }
+.q-why .wrap { position: relative; padding-top: 64px; border-top: 1px solid var(--teal-line); }
+/* A short, heavier teal tab on the rule marks the start of the new section. */
+.q-why .wrap::before {
+  content: ""; position: absolute; top: -2px; left: var(--gutter); width: 48px; height: 3px; border-radius: 2px; background: var(--teal);
+}
 .about-back { padding-top: 72px; }
 .about-back a { display: inline-flex; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--ink); padding: 6px 0; }
-.why-holder {
-  max-width: 760px; padding: 40px 32px; border: 1px dashed var(--teal-line); border-radius: 8px;
-  font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--muted); text-align: center;
-}
+/* A calm magazine column; the photo sits in the text. */
+.essay { max-width: 880px; }
+.essay::after { content: ""; display: block; clear: both; }
+.essay p { max-width: 620px; font-family: var(--serif); font-size: 20px; line-height: 1.65; color: var(--ink-soft); text-wrap: pretty; }
+.essay p + p { margin-top: 1em; }
+.essay-fig { float: right; width: 300px; margin: 6px 0 24px 40px; }
+.essay-fig img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.essay-fig figcaption { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -173,17 +187,25 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 640px) {
   .js .qbar { margin-top: 32px; top: 10px; }
-  .q-who { padding-top: 48px; }
   .who-head { margin-bottom: 56px; }
   .qbar-btn { gap: 10px; padding: 9px 12px 9px 14px; }
   .qbar-steps i { width: 10px; }
   .qbar-label { font-size: 10px; }
   .qbar-q { font-size: 19px; min-width: 8.6em; }
   .q { padding-top: 96px; scroll-margin-top: 72px; }
+  .q.q-who { padding-top: 40px; }
   .q-head { margin-bottom: 44px; }
   .q-intro, .story p { font-size: 18px; }
-  .why-holder { padding: 32px 20px; }
+  .essay-fig { float: none; width: auto; margin: 0 0 28px; }
+  .essay p { font-size: 18px; }
   .stack { width: min(100%, 290px); }
+  .stories { gap: 80px; }
+  .story, .story:nth-child(even) { gap: 32px; }
+  .stack-hint { margin-top: 24px; }
+  .q-why { padding-top: 72px; }
+  .q-why .wrap { padding-top: 44px; }
+  .q-why .q-kicker { margin-bottom: 24px; }
+  .about-back { padding-top: 48px; }
 }
 
 /* No closing line on this page: line the contact links up with the content. */

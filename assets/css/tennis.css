@@ -154,9 +154,12 @@
 }
 @media (max-width: 640px) {
   .court { border-radius: 8px; }
-  .exchange { padding: 88px var(--gutter) 96px; }
-  .phone { height: 580px; }
-  .steps-section { padding: 96px var(--gutter); }
-  .steps-section > p { margin-bottom: 48px; }
-  .stats { padding: 88px var(--gutter); gap: 40px; }
+  .exchange { padding: 64px var(--gutter) 72px; }
+  .demo { padding: 56px var(--gutter) 64px; gap: 40px; }
+  .phone { height: 560px; }
+  .demo-explain { padding-bottom: 24px; }
+  .demo-aside { gap: 24px; }
+  .steps-section { padding: 72px var(--gutter); }
+  .steps-section > p { margin-bottom: 40px; }
+  .stats { padding: 64px var(--gutter); gap: 36px; }
 }

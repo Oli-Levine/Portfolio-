@@ -241,4 +241,61 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
     });
   }
+
+  /* ---------- Contact dropdown in the header ----------
+     The header's Contact link opens a small menu of the footer's contact
+     links instead of jumping to the bottom of the page. Without JS it stays
+     a plain link to the footer. */
+  var contactLink = document.querySelector('.site-nav a[href$="#contact"]');
+  var footerLinks = document.querySelectorAll('#contact .contact-links a');
+  if (contactLink && footerLinks.length) {
+    var wrap = document.createElement('div');
+    wrap.className = 'nav-contact';
+    var cbtn = document.createElement('button');
+    cbtn.type = 'button';
+    cbtn.className = 'nav-contact-btn';
+    cbtn.setAttribute('aria-expanded', 'false');
+    cbtn.setAttribute('aria-controls', 'contact-menu');
+    cbtn.innerHTML = 'Contact<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var cmenu = document.createElement('ul');
+    cmenu.className = 'contact-menu';
+    cmenu.id = 'contact-menu';
+    cmenu.hidden = true;
+    Array.prototype.forEach.call(footerLinks, function (a) {
+      var li = document.createElement('li');
+      var item = document.createElement('a');
+      item.href = a.getAttribute('href');
+      if (a.getAttribute('rel')) item.setAttribute('rel', a.getAttribute('rel'));
+      var external = /^https?:/.test(item.getAttribute('href'));
+      if (external) { item.target = '_blank'; item.rel = (item.rel ? item.rel + ' ' : '') + 'noopener'; }
+      item.innerHTML = '<span>' + a.textContent.trim() + '</span><span class="cm-arr" aria-hidden="true">' + (external ? '↗' : '→') + '</span>';
+      li.appendChild(item);
+      cmenu.appendChild(li);
+    });
+    contactLink.parentNode.replaceChild(wrap, contactLink);
+    wrap.appendChild(cbtn);
+    wrap.appendChild(cmenu);
+
+    var items = Array.prototype.slice.call(cmenu.querySelectorAll('a'));
+    var setOpen = function (open, focusFirst) {
+      cmenu.hidden = !open;
+      cbtn.setAttribute('aria-expanded', String(open));
+      wrap.classList.toggle('open', open);
+      if (open && focusFirst) items[0].focus();
+    };
+    cbtn.addEventListener('click', function () { setOpen(cmenu.hidden, false); });
+    cbtn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); }
+    });
+    cmenu.addEventListener('keydown', function (e) {
+      var i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      if (e.key === 'Escape') { setOpen(false); cbtn.focus(); }
+    });
+    items.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cmenu.hidden) { setOpen(false); cbtn.focus(); } });
+    wrap.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) setOpen(false); });
+  }
 })();
