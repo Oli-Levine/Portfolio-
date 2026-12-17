@@ -39,7 +39,7 @@ BCL report pages are `assets/img/bcl/report-NN.jpg` (1600px, opened in the viewe
 
 ## Link preview
 
-Every page shares one preview image, `assets/og-image.png` (1200×630), at `https://olilevine.com/assets/og-image.png`. Each page keeps its own title and description. The source is `design/og-card.html`: open it at 1200×630 and screenshot it to regenerate the image. If the domain changes, update the `og:url`, `og:image` and `canonical` tags.
+Every page shares one preview image, `assets/og-image.png` (1200×630), at `https://www.olilevine.com/assets/og-image.png`. Each page keeps its own title and description. The source is `design/og-card.html`: open it at 1200×630 and screenshot it to regenerate the image. If the domain changes, update the `og:url`, `og:image` and `canonical` tags.
 
 ## Motion
 
