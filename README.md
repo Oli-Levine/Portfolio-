@@ -44,3 +44,7 @@ Every page shares one preview image, `assets/og-image.png` (1200×630), at `http
 ## Motion
 
 Pages fade and rise on load, sections reveal on scroll, link underlines draw on hover and arrows nudge right. The tennis court lines draw in and the players play one serve and return. On the tennis page a ball rolls along the timeline, and on the BCL page a card moves through the pipeline. When `prefers-reduced-motion` is set, all of this is switched off and the final states show straight away.
+
+## Analytics
+
+Every page loads Vercel Web Analytics (`/_vercel/insights/script.js`, in each `<head>`). It is cookieless, so no cookie banner is needed. The script only exists once the site is deployed on Vercel, so it shows as a 404 when you run the site locally; that's expected. Data appears under vercel.com → portfolio → Analytics. A new page needs the same three lines in its `<head>`.
