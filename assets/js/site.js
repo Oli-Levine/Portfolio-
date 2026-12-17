@@ -266,7 +266,7 @@
       var item = document.createElement('a');
       item.href = a.getAttribute('href');
       if (a.getAttribute('rel')) item.setAttribute('rel', a.getAttribute('rel'));
-      var external = /^https?:/.test(item.getAttribute('href'));
+      var external = /^https?:/.test(item.getAttribute('href')) || /\.pdf$/i.test(item.getAttribute('href'));
       if (external) { item.target = '_blank'; item.rel = (item.rel ? item.rel + ' ' : '') + 'noopener'; }
       item.innerHTML = '<span>' + a.textContent.trim() + '</span><span class="cm-arr" aria-hidden="true">' + (external ? '↗' : '→') + '</span>';
       li.appendChild(item);

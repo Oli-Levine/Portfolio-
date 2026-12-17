@@ -29,7 +29,9 @@ The 404 page uses root-relative links, so it is correct when the site is served 
 
 ## Still to write
 
-Nothing outstanding right now. Search for `[` to find any placeholder added later.
+- CV: add the PDF at `assets/oli-levine-cv.pdf` (every page's footer and Contact menu already link to it)
+
+Search for `[` to find any other placeholder.
 
 Any number written as `<span data-count="25">25</span>` counts up on scroll.
 

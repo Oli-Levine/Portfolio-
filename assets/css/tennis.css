@@ -153,7 +153,9 @@
   .track-ball { left: 0; top: calc(var(--p) * (100% - 20px)); }
 }
 @media (max-width: 640px) {
-  .court { border-radius: 8px; }
+  /* Full-bleed on phones, trimmed to the court and players so it reads larger. */
+  .court { margin: 0 calc(var(--gutter) * -1); border-radius: 0; }
+  .court svg { aspect-ratio: 840 / 240; }
   .exchange { padding: 64px var(--gutter) 72px; }
   .demo { padding: 56px var(--gutter) 64px; gap: 40px; }
   .phone { height: 560px; }
