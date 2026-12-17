@@ -31,7 +31,7 @@ The 404 page uses root-relative links, so it is correct when the site is served 
 
 Nothing outstanding.
 
-The CV lives at `assets/oli-levine-cv.pdf`; replace that file to update it everywhere. Search for `[` to find any other placeholder.
+The CV page is `cv/`. It shows `assets/img/cv.svg` and offers `assets/oli-levine-cv.pdf` as a download. To update it, replace the PDF and regenerate the image with `pdftocairo -svg assets/oli-levine-cv.pdf assets/img/cv.svg`. If the contact line moves, check the tap targets in `cv/index.html`. Search for `[` to find any other placeholder.
 
 Any number written as `<span data-count="25">25</span>` counts up on scroll.
 
