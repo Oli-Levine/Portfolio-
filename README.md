@@ -29,11 +29,17 @@ The 404 page uses root-relative links, so it is correct when the site is served 
 
 ## Still to write
 
-Nothing outstanding right now. Search for `[` to find any placeholder added later.
+Nothing outstanding.
+
+The CV lives at `assets/oli-levine-cv.pdf`; replace that file to update it everywhere. Search for `[` to find any other placeholder.
 
 Any number written as `<span data-count="25">25</span>` counts up on scroll.
 
 BCL report pages are `assets/img/bcl/report-NN.jpg` (1600px, opened in the viewer) and `report-NN-sm.jpg` (720px thumbnails), rendered from the PDF. For a new edition, re-render both and update the captions.
+
+## Link preview
+
+Every page shares one preview image, `assets/og-image.png` (1200×630), at `https://www.olilevine.com/assets/og-image.png`. Each page keeps its own title and description. The source is `design/og-card.html`: open it at 1200×630 and screenshot it to regenerate the image. If the domain changes, update the `og:url`, `og:image` and `canonical` tags.
 
 ## Motion
 

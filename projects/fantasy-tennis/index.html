@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fantasy tennis – Oli Levine</title>
+<title>Fantasy Tennis – Oli Levine</title>
 <meta name="description" content="I built my university tennis club a fantasy football style web-app.">
-<meta property="og:title" content="Fantasy tennis – Oli Levine">
+<meta property="og:title" content="Fantasy Tennis – Oli Levine">
 <meta property="og:description" content="I built my university tennis club a fantasy football style web-app.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://www.olilevine.com/projects/fantasy-tennis/">
+<meta property="og:site_name" content="Oli Levine">
+<meta property="og:image" content="https://www.olilevine.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oli Levine – Final year Economics with Spanish student. Projects: Job Tracker &amp; Market Insights, Fantasy Tennis.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.olilevine.com/projects/fantasy-tennis/">
 <meta name="theme-color" content="#F4F2EC">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,10 +42,10 @@
   <!-- Hero: pixel-art court -->
   <section class="wide cs-hero">
     <p class="label cs-kicker in">PROJECT 02</p>
-    <h1 class="cs-title in d1">Fantasy tennis</h1>
+    <h1 class="cs-title in d1">Fantasy Tennis</h1>
     <p class="cs-lede in d2">I built my university tennis club a fantasy football style web-app.</p>
     <div class="court in d3">
-      <svg viewBox="0 0 1040 240" role="img" aria-label="A pixel-art tennis court seen from above, with two players and a serve" fill="none">
+      <svg viewBox="0 0 1040 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A pixel-art tennis court seen from above, with two players and a serve" fill="none">
         <rect x="150" y="30" width="740" height="180" fill="#1F4FD8"/>
         <g stroke="#FFFFFF" stroke-width="3">
           <rect class="cl" pathLength="1" x="170" y="42" width="700" height="156"/>
@@ -91,13 +99,23 @@
   <!-- Live demo -->
   <section id="demo" class="demo-band" aria-label="Live demo">
     <div class="demo">
-      <div class="phone rev">
+      <div class="phone-col rev">
+      <div class="phone">
+        <!-- Phones: swipeable screenshots of the app instead of the live frame -->
+        <div class="phone-shots" data-shots tabindex="0" role="group" aria-label="Screens from the app. Swipe for more, or tap to open the live demo.">
+          <img src="../../assets/img/tennis/demo-home.jpg" alt="App home screen: gameweek, budget, deadline and rank" width="720" height="1225" loading="lazy">
+          <img src="../../assets/img/tennis/demo-team.jpg" alt="Team screen: four starters on a court and one on the bench" width="720" height="1225" loading="lazy">
+          <img src="../../assets/img/tennis/demo-league.jpg" alt="League table: teams ranked by total points" width="720" height="1225" loading="lazy">
+          <img src="../../assets/img/tennis/demo-rules.jpg" alt="Rules screen: squad and deadline rules" width="720" height="1225" loading="lazy">
+        </div>
         <div class="phone-fallback">
           <span class="fallback-title">Live demo</span>
           <span>uob-tennis-fantasy.vercel.app/demo</span>
           <a class="pill" href="https://uob-tennis-fantasy.vercel.app/demo" target="_blank" rel="noopener">Open demo ↗</a>
         </div>
         <iframe src="https://uob-tennis-fantasy.vercel.app/demo" title="UOB Tennis Fantasy – live demo" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="shot-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
       <div class="demo-aside rev">
         <div class="demo-explain">
@@ -109,10 +127,19 @@
           </ul>
         </div>
         <p>Try the demo.</p>
-        <a href="https://uob-tennis-fantasy.vercel.app/demo" class="demo-open lk" target="_blank" rel="noopener"><span class="ul">Try it on the phone, or open it full screen</span> <span class="arr" aria-hidden="true">↗</span></a>
+        <a href="https://uob-tennis-fantasy.vercel.app/demo" class="demo-open lk" target="_blank" rel="noopener" data-demo-open><span class="ul"><span class="d-only">Try it on the phone, or open it full screen</span><span class="m-only">Tap here to try the live demo</span></span> <span class="arr" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
+
+  <!-- Phones: the live demo opens full screen over the page, so no one leaves the site -->
+  <dialog class="demo-dialog" id="demo-dialog" aria-label="Live demo">
+    <div class="demo-dialog-bar">
+      <span>Live demo</span>
+      <button type="button" class="demo-close" data-demo-close>Close <span aria-hidden="true">✕</span></button>
+    </div>
+    <iframe title="UOB Tennis Fantasy – live demo" referrerpolicy="no-referrer"></iframe>
+  </dialog>
 
   <!-- Four steps -->
   <section class="steps-section">
@@ -163,7 +190,7 @@
     <a href="../../#projects" class="back lk"><span class="arr back" aria-hidden="true">←</span><span class="ul">All projects</span></a>
     <a href="../bcl-job-tracker/" class="next lk">
       <span class="label">Next project</span>
-      <span class="next-title"><span class="ul">Job tracker &amp; market insights</span> <span class="arr" aria-hidden="true">→</span></span>
+      <span class="next-title"><span class="ul">Job Tracker &amp; Market Insights</span> <span class="arr" aria-hidden="true">→</span></span>
     </a>
   </nav>
 </main>
@@ -174,6 +201,7 @@
     <a href="mailto:olilevine123@gmail.com" class="lk"><span class="ul">Email</span></a>
     <a href="https://www.linkedin.com/in/oli-levine" class="lk" rel="me"><span class="ul">LinkedIn</span></a>
     <a href="https://github.com/Oli-Levine" class="lk" rel="me"><span class="ul">GitHub</span></a>
+    <a href="../../assets/oli-levine-cv.pdf" class="lk" target="_blank" rel="noopener"><span class="ul">CV</span></a>
   </div>
 </footer>
 
