@@ -153,10 +153,15 @@ html { scroll-behavior: smooth; }
 .q-why .wrap { padding-top: 56px; border-top: 1px solid var(--teal-line); }
 .about-back { padding-top: 72px; }
 .about-back a { display: inline-flex; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--ink); padding: 6px 0; }
-.why-holder {
-  max-width: 760px; padding: 40px 32px; border: 1px dashed var(--teal-line); border-radius: 8px;
-  font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--muted); text-align: center;
-}
+/* A calm magazine column; the photo sits in the text. */
+.essay { max-width: 880px; }
+.essay::after { content: ""; display: block; clear: both; }
+.essay p { max-width: 620px; font-family: var(--serif); font-size: 20px; line-height: 1.65; color: var(--ink-soft); text-wrap: pretty; }
+.essay p + p { margin-top: 1em; }
+.lead-in { font-variant-caps: all-small-caps; letter-spacing: .05em; color: var(--ink); }
+.essay-fig { float: right; width: 300px; margin: 6px 0 24px 40px; }
+.essay-fig img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.essay-fig figcaption { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -182,7 +187,8 @@ html { scroll-behavior: smooth; }
   .q { padding-top: 96px; scroll-margin-top: 72px; }
   .q-head { margin-bottom: 44px; }
   .q-intro, .story p { font-size: 18px; }
-  .why-holder { padding: 32px 20px; }
+  .essay-fig { float: none; width: auto; margin: 0 0 28px; }
+  .essay p { font-size: 18px; }
   .stack { width: min(100%, 290px); }
   .stories { gap: 80px; }
   .story, .story:nth-child(even) { gap: 32px; }
