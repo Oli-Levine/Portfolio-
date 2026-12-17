@@ -158,7 +158,6 @@ html { scroll-behavior: smooth; }
 .essay::after { content: ""; display: block; clear: both; }
 .essay p { max-width: 620px; font-family: var(--serif); font-size: 20px; line-height: 1.65; color: var(--ink-soft); text-wrap: pretty; }
 .essay p + p { margin-top: 1em; }
-.lead-in { font-variant-caps: all-small-caps; letter-spacing: .05em; color: var(--ink); }
 .essay-fig { float: right; width: 300px; margin: 6px 0 24px 40px; }
 .essay-fig img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .essay-fig figcaption { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
