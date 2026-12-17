@@ -298,4 +298,37 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cmenu.hidden) { setOpen(false); cbtn.focus(); } });
     wrap.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) setOpen(false); });
   }
+
+  /* ---------- Tennis demo on phones ----------
+     Swipeable screenshots with dots; tapping them, or the "try the live demo"
+     link, opens the live app full screen over the page. */
+  var shots = document.querySelector('[data-shots]');
+  var dialog = document.getElementById('demo-dialog');
+  var phoneMQ = window.matchMedia('(max-width: 760px)');
+  if (shots) {
+    var dots = Array.prototype.slice.call(document.querySelectorAll('.shot-dots i'));
+    var onShots = function () {
+      var i = Math.round(shots.scrollLeft / Math.max(1, shots.clientWidth));
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    };
+    shots.addEventListener('scroll', function () { requestAnimationFrame(onShots); }, { passive: true });
+  }
+  if (dialog && typeof dialog.showModal === 'function') {
+    var frame = dialog.querySelector('iframe');
+    var demoUrl = (document.querySelector('[data-demo-open]') || {}).href;
+    var openDemo = function (e) {
+      if (!phoneMQ.matches || !demoUrl) return; // desktop keeps the new-tab link
+      if (e) e.preventDefault();
+      if (!frame.getAttribute('src')) frame.setAttribute('src', demoUrl);
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    };
+    dialog.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+    document.querySelectorAll('[data-demo-open]').forEach(function (a) { a.addEventListener('click', openDemo); });
+    if (shots) {
+      shots.addEventListener('click', openDemo);
+      shots.addEventListener('keydown', function (e) { if (e.key === 'Enter') openDemo(e); });
+    }
+    dialog.querySelector('[data-demo-close]').addEventListener('click', function () { dialog.close(); });
+  }
 })();

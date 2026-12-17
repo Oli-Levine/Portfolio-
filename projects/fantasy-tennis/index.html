@@ -91,13 +91,23 @@
   <!-- Live demo -->
   <section id="demo" class="demo-band" aria-label="Live demo">
     <div class="demo">
-      <div class="phone rev">
+      <div class="phone-col rev">
+      <div class="phone">
+        <!-- Phones: swipeable screenshots of the app instead of the live frame -->
+        <div class="phone-shots" data-shots tabindex="0" role="group" aria-label="Screens from the app. Swipe for more, or tap to open the live demo.">
+          <img src="../../assets/img/tennis/demo-home.jpg" alt="App home screen: gameweek, budget, deadline and rank" width="720" height="1225" loading="lazy">
+          <img src="../../assets/img/tennis/demo-team.jpg" alt="Team screen: four starters on a court and one on the bench" width="720" height="1225" loading="lazy">
+          <img src="../../assets/img/tennis/demo-league.jpg" alt="League table: teams ranked by total points" width="720" height="1225" loading="lazy">
+          <img src="../../assets/img/tennis/demo-rules.jpg" alt="Rules screen: squad and deadline rules" width="720" height="1225" loading="lazy">
+        </div>
         <div class="phone-fallback">
           <span class="fallback-title">Live demo</span>
           <span>uob-tennis-fantasy.vercel.app/demo</span>
           <a class="pill" href="https://uob-tennis-fantasy.vercel.app/demo" target="_blank" rel="noopener">Open demo ↗</a>
         </div>
         <iframe src="https://uob-tennis-fantasy.vercel.app/demo" title="UOB Tennis Fantasy – live demo" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="shot-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
       <div class="demo-aside rev">
         <div class="demo-explain">
@@ -109,10 +119,19 @@
           </ul>
         </div>
         <p>Try the demo.</p>
-        <a href="https://uob-tennis-fantasy.vercel.app/demo" class="demo-open lk" target="_blank" rel="noopener"><span class="ul">Try it on the phone, or open it full screen</span> <span class="arr" aria-hidden="true">↗</span></a>
+        <a href="https://uob-tennis-fantasy.vercel.app/demo" class="demo-open lk" target="_blank" rel="noopener" data-demo-open><span class="ul"><span class="d-only">Try it on the phone, or open it full screen</span><span class="m-only">Tap here to try the live demo</span></span> <span class="arr" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
+
+  <!-- Phones: the live demo opens full screen over the page, so no one leaves the site -->
+  <dialog class="demo-dialog" id="demo-dialog" aria-label="Live demo">
+    <div class="demo-dialog-bar">
+      <span>Live demo</span>
+      <button type="button" class="demo-close" data-demo-close>Close <span aria-hidden="true">✕</span></button>
+    </div>
+    <iframe title="UOB Tennis Fantasy – live demo" referrerpolicy="no-referrer"></iframe>
+  </dialog>
 
   <!-- Four steps -->
   <section class="steps-section">
