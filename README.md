@@ -37,6 +37,10 @@ Any number written as `<span data-count="25">25</span>` counts up on scroll.
 
 BCL report pages are `assets/img/bcl/report-NN.jpg` (1600px, opened in the viewer) and `report-NN-sm.jpg` (720px thumbnails), rendered from the PDF. For a new edition, re-render both and update the captions.
 
+## Link preview
+
+Every page shares one preview image, `assets/og-image.png` (1200×630), at `https://olilevine.com/assets/og-image.png`. Each page keeps its own title and description. The source is `design/og-card.html`: open it at 1200×630 and screenshot it to regenerate the image. If the domain changes, update the `og:url`, `og:image` and `canonical` tags.
+
 ## Motion
 
 Pages fade and rise on load, sections reveal on scroll, link underlines draw on hover and arrows nudge right. The tennis court lines draw in and the players play one serve and return. On the tennis page a ball rolls along the timeline, and on the BCL page a card moves through the pipeline. When `prefers-reduced-motion` is set, all of this is switched off and the final states show straight away.
