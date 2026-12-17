@@ -290,5 +290,10 @@ body.viewer-open { overflow: hidden; }
   .panel { margin-left: calc(var(--gutter) * -0.5); margin-right: calc(var(--gutter) * -0.5); }
   .crm-badge { padding: 5px 9px; font-size: 10px; }
   .gs-name small { display: none; }
-  .report { padding-top: 64px; }
+  .report { padding-top: 56px; }
+  .part { padding-top: 88px; }
+  .part-head { margin-bottom: 36px; }
+  .sub-head { margin: 64px 0 32px; }
+  .mile-rule { margin: 32px 0 28px; }
+  .ins-headline { margin-bottom: 28px; }
 }

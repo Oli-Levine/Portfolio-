@@ -184,6 +184,13 @@ html { scroll-behavior: smooth; }
   .q-intro, .story p { font-size: 18px; }
   .why-holder { padding: 32px 20px; }
   .stack { width: min(100%, 290px); }
+  .stories { gap: 80px; }
+  .story, .story:nth-child(even) { gap: 32px; }
+  .stack-hint { margin-top: 24px; }
+  .q-why { padding-top: 72px; }
+  .q-why .wrap { padding-top: 40px; }
+  .q-why .q-kicker { margin-bottom: 24px; }
+  .about-back { padding-top: 48px; }
 }
 
 /* No closing line on this page: line the contact links up with the content. */
